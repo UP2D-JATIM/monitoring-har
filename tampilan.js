@@ -76,6 +76,7 @@ const bukaInput = (nama) => {
 const dariBingkai = (w) => { for (let i = 0; i < 5 && bingkai; i++) { if (w === bingkai.contentWindow) return true; if (w === w.parent) return false; w = w.parent; } return false; };
 addEventListener('message', (e) => {
   if (!e.data || !ASAL_INPUT.test(e.origin) || !dariBingkai(e.source)) return;
+  if (e.data.har === 'aktif') dash.aktif();
   if (e.data.har === 'siap') { lawan = {jendela: e.source, asal: e.origin}; clearTimeout(batasTunggu); $('input-tunggu').hidden = true; kirimInput(); }
   if (e.data.har === 'tertahan' && Object.hasOwn(MASUKAN, e.data.tab) && e.data.tab !== isianKini) {
     history.replaceState(null, '', '#input-' + e.data.tab); tampil();

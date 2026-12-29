@@ -9,10 +9,10 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23063043'/%3E%3Cpath d='M4 10h24M10 10v14M22 10v14' stroke='%23ffe234' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@75..100,400..700&display=swap">
-<link rel="stylesheet" href="gaya.css?v=9">
-<script src="data.js?v=9" defer></script>
-<script src="hitung.js?v=9" defer></script>
-<script src="tampilan.js?v=9" defer></script>
+<link rel="stylesheet" href="gaya.css?v=10">
+<script src="data.js?v=10" defer></script>
+<script src="hitung.js?v=10" defer></script>
+<script src="tampilan.js?v=10" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -117,6 +117,7 @@
       <input type="password" id="sandi" autocomplete="current-password" required>
       <button class="tombol utama-tombol" type="submit" id="masuk">Buka dashboard</button>
       <p class="g-galat" id="gerbang-galat" role="alert" hidden></p>
+      <p class="g-info" id="gerbang-info" role="status" hidden>Anda keluar otomatis karena tidak ada kegiatan selama 15 menit. Silakan masuk lagi.</p>
       <p class="g-catatan">Belum punya akun atau lupa kata sandi? Hubungi Bidang Perencanaan.</p>
     </form>
   </div>
@@ -334,6 +335,7 @@
 </div>
 
 <div class="sambut" id="sambut" role="status" hidden><svg width="24" height="24" aria-hidden="true"><use href="#i-selesai"/></svg><div><strong id="sambut-nama"></strong><span id="sambut-isi"></span></div><button type="button" id="sambut-tutup" aria-label="Tutup pesan">&times;</button></div>
+<dialog class="diam" id="diam" aria-labelledby="diam-judul" aria-describedby="diam-isi"><h2 id="diam-judul">Masih di sini?</h2><p id="diam-isi">Tidak ada kegiatan selama hampir 15 menit. Anda akan keluar otomatis, dan isian yang belum disimpan akan hilang.</p><p class="diam-sisa"><b id="diam-detik">60</b> detik lagi</p><button class="tombol utama-tombol" type="button" id="diam-lanjut">Tetap masuk</button></dialog>
 <dialog class="rinci" id="rinci" aria-labelledby="rinci-judul"><div id="rinci-isi"></div></dialog>
 <noscript><p style="padding:24px">Halaman ini membutuhkan JavaScript.</p></noscript>
 </body>

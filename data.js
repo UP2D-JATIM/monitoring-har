@@ -14,7 +14,7 @@
   const $ = (id) => document.getElementById(id);
   const salah = (kode) => Object.assign(new Error(kode), {kode});
   const L = {}, C = {}, D = {}, selesai = [];
-  let simpan = {}, sibuk = false, kapan = null, sandi = '', pengguna = '', tungguSambut;
+  let simpan = {}, sibuk = false, kapan = null, sandi = '', pengguna = '', tungguSambut, terakhir = 0;
 
   const bita = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
   const ambil = async () => {
@@ -76,7 +76,7 @@
     $('waktu').textContent = sibuk ? 'Membuka data…' : jam ? 'Data per ' + jam : '';
     $('muat').disabled = $('masuk').disabled = sibuk;
     $('masuk').textContent = sibuk ? 'Membuka data…' : 'Buka dashboard';
-    $('galat').hidden = $('gerbang-galat').hidden = true;
+    $('galat').hidden = $('gerbang-galat').hidden = $('gerbang-info').hidden = true;
     $('gerbang').classList.toggle('membuka', sibuk); $('gerbang').classList.toggle('gagal', !!kode);
     if (kode) { const g = $(kapan ? 'galat' : 'gerbang-galat'); g.hidden = false; g.textContent = (PESAN[kode] || PESAN.LAIN) + (kapan ? ' Angka di bawah masih dari data sebelumnya.' : ''); }
   };
@@ -107,6 +107,7 @@
       const lengkap = r.pengguna && Object.hasOwn(r.pengguna, nama) ? String(r.pengguna[nama]) : '';
       $('siapa').textContent = $('siapa').title = lengkap; $('sapa').hidden = !lengkap;
       if (pertama) {
+        terakhir = Date.now();
         /* setiap kali masuk, mulai dari Ringkasan */
         history.replaceState(null, '', '#ringkasan'); dispatchEvent(new Event('hashchange'));
         sambut(lengkap);
@@ -125,12 +126,28 @@
   const keluar = () => {
     if (sibuk) return;
     sandi = pengguna = ''; simpan = {}; kapan = null; tutupSambut(); $('siapa').textContent = $('siapa').title = ''; $('sapa').hidden = true; $('tautan-sheet').removeAttribute('href');
+    if ($('diam').open) $('diam').close();
     if ($('rinci').open) $('rinci').close();
     $('rinci-isi').replaceChildren(); $('hasil').replaceChildren();
     gambarSemua(); $('aplikasi').hidden = true; $('gerbang').hidden = false; tulisStatus(''); $($('pengguna').disabled ? 'sandi' : 'pengguna').focus();
   };
 
+  /* Keluar otomatis bila tidak ada kegiatan. Memakai jam, bukan hitungan mundur, supaya tetap benar setelah komputer tidur. */
+  const DIAM = 15 * 60000, INGATKAN = 60000;
+  const periksaDiam = () => {
+    if (!kapan || sibuk) return;
+    const sisa = DIAM - (Date.now() - terakhir);
+    if (sisa <= 0) { $('keluar').click(); $('gerbang-info').hidden = false; }
+    else if (sisa <= INGATKAN) { $('diam-detik').textContent = Math.ceil(sisa / 1000); if (!$('diam').open) $('diam').showModal(); }
+  };
+  const aktif = () => {
+    if (!kapan) return;
+    if (Date.now() - terakhir >= DIAM) return periksaDiam();
+    terakhir = Date.now(); if ($('diam').open) $('diam').close();
+  };
+
   window.dash = {
+    aktif,
     loader: (id, o) => { L[id] = o.fn; },
     calc: (id, o) => { C[id] = o; },
     data, gambarSemua,
@@ -144,6 +161,12 @@
     ambil().then(() => { if ($('pengguna').disabled && document.activeElement === document.body) $('sandi').focus(); }).catch(() => {});
     $('muat').addEventListener('click', () => muat(pengguna, sandi));
     $('keluar').addEventListener('click', keluar);
+    $('diam-lanjut').addEventListener('click', aktif);
+    ['pointerdown', 'keydown', 'wheel', 'touchmove'].forEach((n) => addEventListener(n, aktif, {passive: true, capture: true}));
+    /* peramban kadang mengirim gerakan kosong saat gambar di bawah kursor berubah */
+    addEventListener('pointermove', (e) => { if (e.movementX || e.movementY) aktif(); }, {passive: true, capture: true});
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) periksaDiam(); });
+    setInterval(periksaDiam, 1000);
     let lebar = innerWidth, tunggu;
     addEventListener('resize', () => { if (innerWidth === lebar) return; lebar = innerWidth; clearTimeout(tunggu); tunggu = setTimeout(gambarSemua, 150); });
   });
