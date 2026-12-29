@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="id" data-tema="gelap">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client; connect-src https://sheets.googleapis.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<title>Monitoring HAR kubikel 20 kV</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23063043'/%3E%3Cpath d='M4 10h24M10 10v14M22 10v14' stroke='%23ffe234' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@75..100,400..700&display=swap">
+<link rel="stylesheet" href="gaya.css">
+<script src="https://accounts.google.com/gsi/client" async></script>
+<script src="konfigurasi.js" defer></script>
+<script src="data.js" defer></script>
+<script src="hitung.js" defer></script>
+<script src="tampilan.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-ringkasan" viewBox="0 0 20 20"><path d="M2 5h16M6 5v10M14 5v10M4 15h4M12 15h4"/></symbol>
+  <symbol id="i-tindakan" viewBox="0 0 20 20"><path d="M10 3l8 14H2zM10 8v4M10 14.4v.2"/></symbol>
+  <symbol id="i-rencana" viewBox="0 0 20 20"><path d="M3 17V9M8 17V4M13 17v-6M18 17V7"/></symbol>
+  <symbol id="i-jadwal" viewBox="0 0 20 20"><path d="M3 5h14v12H3zM3 9h14M7 3v4M13 3v4"/></symbol>
+  <symbol id="i-trafo" viewBox="0 0 20 20"><circle cx="10" cy="7" r="4"/><circle cx="10" cy="13" r="4"/></symbol>
+  <symbol id="i-aset" viewBox="0 0 20 20"><path d="M4 3h12v14H4zM4 8h12M7 5.5h2M8 11v3M12 11v3"/></symbol>
+  <symbol id="i-panduan" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5"/><path d="M8 8a2 2 0 1 1 2 2.4V12M10 14.2v.2"/></symbol>
+</svg>
+
+<div class="gerbang" id="gerbang">
+  <div class="gerbang-isi">
+    <p class="unit">PLN UP2D Jawa Timur</p>
+    <h1>Monitoring HAR kubikel 20 kV</h1>
+    <p>Status pemeliharaan, jadwal padam, dan beban seluruh trafo gardu induk, dibaca langsung dari spreadsheet REN OPHAR.</p>
+    <button class="tombol utama-tombol" type="button" id="masuk">Masuk dengan Google</button>
+    <p class="kecil">Gunakan akun yang sudah diberi akses ke spreadsheet. Halaman ini hanya membaca data dan tidak menyimpannya.</p>
+    <p class="galat" id="gerbang-galat" role="alert" hidden></p>
+  </div>
+  <div class="gerbang-bus" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+
+<div class="aplikasi" id="aplikasi" hidden>
+  <aside class="sisi" id="sisi">
+    <div class="merek"><b>Monitoring HAR</b><span>PLN UP2D Jawa Timur</span></div>
+    <nav aria-label="Menu utama">
+      <h2>Pantauan</h2>
+      <a href="#ringkasan"><svg><use href="#i-ringkasan"/></svg>Ringkasan</a>
+      <a href="#tindakan"><svg><use href="#i-tindakan"/></svg>Perlu dijadwalkan<em class="bahaya" data-f="ringkas.belum"></em></a>
+      <h2>Perencanaan</h2>
+      <a href="#rencana"><svg><use href="#i-rencana"/></svg>Kebutuhan 12 bulan<em data-f="kebutuhan.total"></em></a>
+      <a href="#jadwal"><svg><use href="#i-jadwal"/></svg>Jadwal padam<em data-draw="j-kerja"></em></a>
+      <h2>Data aset</h2>
+      <a href="#trafo"><svg><use href="#i-trafo"/></svg>Daftar trafo<em data-f="ringkas.total"></em></a>
+      <a href="#aset"><svg><use href="#i-aset"/></svg>Usia dan beban</a>
+      <h2>Bantuan</h2>
+      <a href="#panduan"><svg><use href="#i-panduan"/></svg>Cara membaca</a>
+    </nav>
+    <div class="sisi-kaki">
+      <span id="waktu" role="status">Membaca data…</span>
+      <a id="tautan-sheet" target="_blank" rel="noopener">Buka spreadsheet</a>
+    </div>
+  </aside>
+  <div class="tirai" id="tirai" hidden></div>
+
+  <div class="utama">
+    <header class="atas">
+      <button class="tombol" type="button" id="buka-menu" aria-controls="sisi" aria-expanded="false">Menu</button>
+      <div class="cari">
+        <input type="search" id="cari" role="combobox" aria-expanded="false" aria-controls="hasil" aria-autocomplete="list" autocomplete="off" placeholder="Cari trafo, gardu induk, atau pekerjaan" aria-label="Cari trafo, gardu induk, atau pekerjaan">
+        <div class="hasil" id="hasil" role="listbox" aria-label="Hasil pencarian" hidden></div>
+      </div>
+      <button class="tombol" type="button" id="muat">Muat ulang</button>
+      <button class="tombol" type="button" id="tema">Mode terang</button>
+      <button class="tombol" type="button" id="keluar">Keluar</button>
+    </header>
+    <p class="galat" id="galat" role="alert" hidden></p>
+
+    <main id="isi">
+      <section class="bagian" id="ringkasan">
+        <header class="judul">
+          <h1><span data-f="ringkas.belum">—</span> dari <span data-f="ringkas.kritis">—</span> trafo kritis belum punya jadwal padam</h1>
+          <p><b data-f="ringkas.ada_padam">—</b> di antaranya berada di gardu induk yang sudah punya padam lain, jadi berpeluang dikerjakan bersamaan.</p>
+        </header>
+
+        <div class="mimic" id="mimic">
+          <div class="mimic-kepala"><h2>Busbar 20 kV per basecamp</h2>
+            <div class="legenda"><span><i class="k-kritis"></i>Kritis, 24 bulan ke atas</span><span><i class="k-waspada"></i>Waspada, 18 – 23 bulan</span><span><i class="k-aman"></i>Aman</span><span><i class="k-tanpa"></i>Tanpa tanggal</span><span><i class="berongga"></i>Berongga: sudah terjadwal</span></div>
+          </div>
+          <div class="busbar" aria-hidden="true"></div>
+          <div class="cabang-cabang" data-draw="mimic"></div>
+          <p class="kecil">Satu kotak mewakili satu trafo, urut dari yang terlama belum dipelihara. Tekan kotak untuk melihat rinciannya. Angka di kepala cabang adalah jumlah trafo kritis.</p>
+        </div>
+
+        <div class="meter">
+          <a href="#tindakan"><span>Kritis</span><strong class="t-kritis" data-f="ringkas.kritis">—</strong><small>di <b data-f="ringkas.gi_kritis">—</b> gardu induk, <b data-f="ringkas.terjadwal">—</b> sudah terjadwal</small></a>
+          <a href="#trafo" data-status="Waspada"><span>Waspada</span><strong class="t-waspada" data-f="ringkas.waspada">—</strong><small>di <b data-f="ringkas.gi_waspada">—</b> gardu induk, <b data-f="ringkas.waspada_jadwal">—</b> sudah terjadwal</small></a>
+          <a href="#rencana"><span>Realisasi HAR 2026</span><strong data-f="total_realisasi.y2026">—</strong><small>selisih dengan 2025: <b data-f="total_realisasi.selisih" data-tanda>—</b> trafo</small></a>
+          <a href="#rencana"><span>Kebutuhan 12 bulan</span><strong data-f="kebutuhan.total">—</strong><small>termasuk <b data-f="kebutuhan.tunggakan">—</b> yang sudah lewat siklus</small></a>
+        </div>
+
+        <div class="panel">
+          <h2>Umur HAR dan beban trafo</h2>
+          <p class="ket">Pojok kanan atas paling mendesak: lewat 24 bulan dan beban 80% arus nominal ke atas. Trafo yang diberi nama belum terjadwal.</p>
+          <div class="grafik" data-draw="matriks" style="min-height:380px"></div>
+        </div>
+      </section>
+
+      <section class="bagian" id="tindakan" hidden>
+        <header class="judul"><h1>Trafo kritis yang perlu dijadwalkan</h1><p>Sudah 24 bulan atau lebih tanpa pekerjaan trafo di jadwal padam. Padam lain di gardu induk yang sama adalah peluang, dan perlu dicek apakah mencakup kubikel trafonya.</p></header>
+        <div class="panel">
+          <div class="pilahan" role="group" aria-label="Saring daftar">
+            <button type="button" data-chip="" aria-pressed="true">Semua <b data-f="ringkas.belum">—</b></button>
+            <button type="button" data-chip="padam" aria-pressed="false">Gardu induk sudah ada padam <b data-f="ringkas.ada_padam">—</b></button>
+            <button type="button" data-chip="batal" aria-pressed="false">Rencana batal <b data-f="ringkas.batal">—</b></button>
+            <button type="button" data-chip="rencana" aria-pressed="false">Direncanakan, belum di jadwal <b data-f="ringkas.direncanakan">—</b></button>
+            <button type="button" data-chip="beban" aria-pressed="false">Beban ≥ 80% <b data-f="beban_berat.jumlah">—</b></button>
+          </div>
+          <div class="gulir"><table><thead><tr>
+            <th><button type="button" data-urut="id">Trafo</button></th><th><button type="button" data-urut="prioritas">Prioritas</button></th><th class="num" aria-sort="descending"><button type="button" data-urut="bulan">Bulan</button></th><th class="num"><button type="button" data-urut="beban">Beban (%)</button></th><th><button type="button" data-urut="basecamp">Basecamp</button></th><th>Catatan rencana</th><th>Padam lain di gardu induk</th>
+          </tr></thead><tbody data-draw="tbl-tindakan"></tbody></table></div>
+        </div>
+      </section>
+
+      <section class="bagian" id="rencana" hidden>
+        <header class="judul"><h1>Kebutuhan HAR 12 bulan ke depan</h1><p>Butuh <b data-f="kebutuhan.total">—</b> HAR. <b data-f="kebutuhan.butuh6">—</b> di antaranya harus selesai dalam 6 bulan pertama, atau <b data-f="kebutuhan.laju6">—</b> per bulan. Laju realisasi 2026 adalah <b data-f="kebutuhan.laju">—</b> per bulan.</p></header>
+        <div class="panel">
+          <h2>Trafo yang jatuh tempo per bulan</h2>
+          <div class="legenda"><span><i class="k-kritis"></i>Sudah lewat 24 bulan</span><span><i class="k-seri1"></i>Jatuh tempo bulan itu</span></div>
+          <div class="grafik" data-draw="tempo"></div>
+        </div>
+        <div class="panel">
+          <h2>Simulasi: berapa trafo yang tetap lewat siklus?</h2>
+          <p class="ket">Geser jumlah HAR per bulan. Simulasi menganggap semua HAR dipakai untuk trafo yang lewat siklus atau jatuh tempo pada bulan itu.</p>
+          <div class="geser"><label for="laju">HAR per bulan</label><input type="range" id="laju" min="4" max="30" step="0.5" value="11.5"><output data-draw="laju-nilai" for="laju">—</output><button class="tombol" type="button" id="laju-reset">Pakai laju 2026</button></div>
+          <p class="simpulan" data-draw="simulasi-teks" aria-live="polite">—</p>
+          <div class="grafik" data-draw="simulasi"></div>
+        </div>
+        <div class="dua">
+          <div class="panel">
+            <h2>Realisasi HAR per bulan</h2>
+            <div class="legenda"><span><i class="k-redup"></i>2025</span><span><i class="k-seri1"></i>2026, angkanya di atas batang</span></div>
+            <div class="grafik" data-draw="realisasi"></div>
+          </div>
+          <div class="panel">
+            <h2>Kebutuhan per basecamp</h2>
+            <p class="ket">Trafo kritis ditambah yang jatuh tempo dalam 12 bulan ke depan.</p>
+            <div class="gulir"><table><thead><tr><th>Basecamp</th><th class="num">Trafo</th><th class="num">Kritis</th><th class="num">Jatuh tempo</th><th class="num">Kebutuhan</th><th class="num">% trafonya</th></tr></thead><tbody data-draw="tbl-basecamp"></tbody></table></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="bagian" id="jadwal" hidden>
+        <header class="judul"><h1>Jadwal padam</h1><p>Semua pekerjaan di sheet InputDraft. Tekan satu tanggal pada grafik untuk menyaring daftarnya.</p></header>
+        <div class="panel">
+          <h2>Pekerjaan per tanggal mulai</h2>
+          <div class="legenda"><span><i class="k-seri1"></i>Pekerjaan trafo</span><span><i class="k-redup"></i>Pekerjaan lain (penghantar, IBT, diameter, dan sebagainya)</span></div>
+          <div class="grafik" data-draw="hari"></div>
+        </div>
+        <div class="panel">
+          <h2>Daftar pekerjaan</h2>
+          <div class="saring">
+            <input type="search" id="cari-kerja" placeholder="Saring lokasi atau uraian" aria-label="Saring lokasi atau uraian">
+            <select data-draw="f-upt" aria-label="UPT"></select>
+            <label><input type="checkbox" id="f-hanya">Hanya pekerjaan trafo</label>
+            <button class="tombol" type="button" id="reset-kerja">Hapus filter</button>
+          </div>
+          <p class="jumlah" role="status"><span data-draw="n-kerja">—</span></p>
+          <div class="gulir"><table><thead><tr><th>Mulai</th><th>Lokasi</th><th>Uraian pekerjaan</th><th>Trafo</th><th>UPT</th><th>Mitigasi</th><th>Status review</th><th class="num">Baris</th></tr></thead><tbody data-draw="tbl-kerja"></tbody></table></div>
+          <button class="tombol" type="button" id="semua-kerja" hidden>Tampilkan semua pekerjaan</button>
+        </div>
+      </section>
+
+      <section class="bagian" id="trafo" hidden>
+        <header class="judul"><h1>Daftar trafo</h1><p>Urut dari yang terlama belum dipelihara. Tekan nama trafo untuk melihat rincian, jadwal, dan kopelnya.</p></header>
+        <div class="panel">
+          <div class="saring">
+            <input type="search" id="cari-trafo" placeholder="Saring trafo atau gardu induk" aria-label="Saring trafo atau gardu induk">
+            <select id="f-status" aria-label="Status"><option value="">Semua status</option><option>Kritis</option><option>Waspada</option><option>Aman</option><option>Tanpa tanggal</option></select>
+            <select data-draw="f-basecamp" aria-label="Basecamp"></select>
+            <select data-draw="f-prioritas" aria-label="Prioritas"></select>
+            <button class="tombol" type="button" id="reset-trafo">Hapus filter</button>
+          </div>
+          <p class="jumlah" role="status"><span data-draw="n-trafo">—</span></p>
+          <div class="gulir"><table><thead><tr><th>Trafo</th><th>Status</th><th class="num">Bulan</th><th>HAR terakhir</th><th>HAR berikutnya</th><th class="num">Beban (%)</th><th>Prioritas</th><th>Basecamp</th><th>UPT</th><th>Jadwal padam</th></tr></thead><tbody data-draw="tbl-trafo"></tbody></table></div>
+        </div>
+      </section>
+
+      <section class="bagian" id="aset" hidden>
+        <header class="judul"><h1>Usia dan beban aset</h1><p>Kondisi kubikel, trafo, dan penyulang menurut zona.</p></header>
+        <div class="dua">
+          <div class="panel">
+            <h2>Usia kubikel per zona</h2>
+            <p class="ket">Jumlah unit kubikel. Bagian tengah juga memuat unit yang data usianya kosong atau tidak wajar.</p>
+            <div class="legenda"><span><i class="k-seri1"></i>25 tahun ke atas</span><span><i class="k-redup"></i>11 – 24 tahun atau tanpa data</span><span><i class="k-seri2"></i>10 tahun ke bawah</span></div>
+            <div class="grafik" data-draw="usia" style="min-height:110px"></div>
+          </div>
+          <div class="panel">
+            <h2>Beban trafo dan penyulang per zona</h2>
+            <p class="ket">Beban tertinggi dibanding arus nominal. Yang 80% ke atas adalah kandidat uprating atau manuver beban.</p>
+            <div class="gulir"><table><thead><tr><th>Zona</th><th class="num">Trafo ≥ 80%</th><th class="num">GI</th><th class="num">Penyulang ≥ 80%</th><th class="num">Trafo 60 – 79%</th><th class="num">Maks (%)</th></tr></thead><tbody data-draw="tbl-beban"></tbody></table></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="bagian" id="panduan" hidden>
+        <header class="judul"><h1>Cara membaca</h1><p>Arti istilah dan asal angka di halaman ini.</p></header>
+        <div class="panel panduan">
+          <h2>Status trafo</h2>
+          <dl>
+            <div><dt><i class="k-kritis"></i>Kritis</dt><dd>HAR terakhir sudah 24 bulan atau lebih. Standar siklus HAR adalah 24 bulan.</dd></div>
+            <div><dt><i class="k-waspada"></i>Waspada</dt><dd>HAR terakhir 18 sampai 23 bulan lalu. Saatnya disiapkan padamnya.</dd></div>
+            <div><dt><i class="k-aman"></i>Aman</dt><dd>HAR terakhir kurang dari 18 bulan lalu.</dd></div>
+            <div><dt><i class="k-tanpa"></i>Tanpa tanggal</dt><dd>Tanggal HAR terakhir belum terisi di spreadsheet.</dd></div>
+            <div><dt><i class="berongga"></i>Terjadwal</dt><dd>Kotak atau titik berongga: trafo itu sudah punya pekerjaan di jadwal padam.</dd></div>
+          </dl>
+          <h2>Istilah</h2>
+          <dl>
+            <div><dt>Padam lain</dt><dd>Pekerjaan di gardu induk yang sama, tetapi bukan untuk trafo itu.</dd></div>
+            <div><dt>Jatuh tempo</dt><dd>Bulan ketika trafo mencapai 24 bulan sejak HAR terakhir.</dd></div>
+            <div><dt>Beban</dt><dd>Beban incoming tertinggi dibanding arus nominal.</dd></div>
+            <div><dt>Kopel</dt><dd>Jalur manuver beban saat trafo dipadamkan. Tampil di rincian trafo yang terjadwal.</dd></div>
+          </dl>
+          <h2>Asal data</h2>
+          <dl>
+            <div><dt>Status dan prioritas</dt><dd>Sheet Perencanaan</dd></div>
+            <div><dt>Jadwal dan kopel</dt><dd>Sheet InputDraft</dd></div>
+            <div><dt>Beban per trafo</dt><dd>Sheet summary load</dd></div>
+            <div><dt>Realisasi, usia, beban per zona</dt><dd>Sheet Dashboard</dd></div>
+          </dl>
+          <p class="ket">Data dibaca saat Anda masuk, lalu diperbarui tiap 10 menit selama sesi Google masih berlaku. Tekan Muat ulang untuk memperbarui sekarang.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<dialog class="rinci" id="rinci" aria-labelledby="rinci-judul"><div id="rinci-isi"></div></dialog>
+<noscript><p style="padding:24px">Halaman ini membutuhkan JavaScript.</p></noscript>
+</body>
+</html>
