@@ -57,6 +57,7 @@
     $('muat').disabled = $('masuk').disabled = sibuk;
     $('masuk').textContent = sibuk ? 'Membuka data…' : 'Buka dashboard';
     $('galat').hidden = $('gerbang-galat').hidden = true;
+    $('gerbang').classList.toggle('membuka', sibuk); $('gerbang').classList.toggle('gagal', !!kode);
     if (kode) { const g = $(kapan ? 'galat' : 'gerbang-galat'); g.hidden = false; g.textContent = (PESAN[kode] || PESAN.LAIN) + (kapan ? ' Angka di bawah masih dari data sebelumnya.' : ''); }
   };
 

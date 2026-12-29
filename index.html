@@ -26,19 +26,85 @@
 </svg>
 
 <div class="gerbang" id="gerbang">
+  <header class="g-kepala"><b>PLN UP2D Jawa Timur</b><span>Bidang Perencanaan</span></header>
+  <svg class="g-adegan" viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+    <defs>
+      <symbol id="g-menara" viewBox="0 0 200 420">
+        <path fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" d="M62 420L88 200V60L100 14L112 60V200L138 420M88 76L22 92L88 104M112 76L178 92L112 104M88 124L10 140L88 152M112 124L190 140L112 152M88 172L22 188L88 200M112 172L178 188L112 200"/>
+        <path fill="none" stroke="currentColor" stroke-width="3" d="M88 60L112 104L88 152L112 200L82 252L124 308L70 362L138 420M112 60L88 104L112 152L88 200L118 252L76 308L130 362L62 420M82 252H118M76 308H124M70 362H130M88 60H112M88 200H112"/>
+        <path stroke="#fff" stroke-width="5" stroke-dasharray="3 2" d="M22 92v16M178 92v16M10 140v16M190 140v16M22 188v16M178 188v16"/>
+      </symbol>
+      <symbol id="g-kubikel" viewBox="0 0 44 130">
+        <rect width="44" height="130" rx="2" fill="#f4fafc"/><path d="M0 34H44M0 92H44" stroke="#a9c9d6" stroke-width="2"/>
+        <rect x="8" y="8" width="17" height="17" rx="2" fill="#0a5c86"/><path d="M12 21l8-9" stroke="#fff" stroke-width="2"/>
+        <circle class="g-lampu" cx="35" cy="16" r="4.5"/>
+        <rect x="9" y="42" width="26" height="40" rx="2" fill="#d3e7ee"/><path d="M22 47v9l7 9M22 67v10" fill="none" stroke="#0a5c86" stroke-width="2.5"/>
+        <path d="M10 101h24M10 108h24M10 115h24" stroke="#a9c9d6" stroke-width="2.5"/>
+      </symbol>
+      <symbol id="g-rumah" viewBox="0 0 50 52"><path d="M0 24L25 2L50 24H45V52H5V24z" fill="#eef8fb"/><path d="M0 24L25 2L50 24z" fill="#ed3b34"/><rect x="11" y="30" width="11" height="11" fill="#ffd400"/><rect x="28" y="30" width="11" height="22" fill="#0a5c86"/></symbol>
+    </defs>
+
+    <g class="g-matahari"><circle cx="1090" cy="440" r="330" fill="#ffe100" opacity=".1"/><circle cx="1090" cy="440" r="275" fill="#ffe100" opacity=".2"/><circle cx="1090" cy="440" r="220" fill="#ffe100"/></g>
+
+    <path fill="#2fa9d6" d="M0 660L150 600L290 628L520 520L640 560L905 330Q925 316 950 334L1130 500L1240 470L1420 575L1600 520V760H0z"/>
+    <path fill="#1b98c9" d="M950 334L1130 500L1240 470L1420 575L1500 620H1080L1010 500L968 440L978 390z"/><path class="g-asap" fill="#fff" opacity=".8" d="M914 324C896 306 908 288 924 290C914 266 940 250 958 262C966 236 1004 236 1012 260C1038 250 1058 272 1044 290C1022 306 992 292 974 304C962 312 950 308 944 328Q928 318 914 324z"/>
+    <path fill="#1287bb" d="M0 700L190 640L380 676L600 596L800 652L1000 590L1210 660L1400 610L1600 650V760H0z"/>
+    <path fill="#0a6a99" d="M0 722Q200 680 420 712T860 700T1290 704T1600 690V760H0z"/>
+
+    <g color="#07507a"><use href="#g-menara" x="262" y="580.4" width="76" height="159.6"/><use href="#g-menara" x="1470" y="380" width="100" height="210"/></g>
+    <use href="#g-menara" x="540" y="530" width="100" height="210" color="#053f63"/>
+    <use href="#g-menara" x="700" y="320" width="200" height="420" color="#032c47"/>
+
+    <g class="g-kawat">
+      <path d="M0 668Q140 668 270 621M0 700Q140 700 266 640M0 720Q140 716 270 658"/>
+      <path d="M270 621Q420 640 551 584M266 640Q415 662 545 608M270 658Q420 682 551 632M330 621Q490 640 629 584M334 640Q495 662 635 608M330 658Q490 682 629 632"/>
+      <path d="M551 584Q650 560 722 428M545 608Q640 594 710 476M551 632Q650 634 722 524M629 584Q770 550 878 428M635 608Q780 594 890 476M629 632Q770 634 878 524"/>
+      <path d="M722 428Q1100 520 1481 434M710 476Q1100 560 1475 458M722 524Q1100 600 1481 482"/>
+      <path d="M878 428Q960 540 1055 576M890 476Q950 548 1020 576M878 524Q930 562 985 576"/>
+    </g>
+    <g class="g-arus">
+      <path d="M0 668Q140 668 270 621Q420 640 551 584Q650 560 722 428"/>
+      <path d="M330 640Q495 662 635 608Q780 594 890 476Q950 548 1020 576"/>
+      <path d="M330 621Q490 640 629 584Q770 550 878 428Q960 540 1055 576"/>
+      <path d="M330 658Q490 682 629 632Q770 634 878 524Q930 562 985 576"/>
+    </g>
+
+    <g fill="none" stroke="#032c47"><path stroke-width="9" d="M972 740V548M1068 740V548M960 556H1080"/><path stroke-width="3" d="M972 600L1068 556M972 556L1068 600M972 600H1068"/></g>
+    <path stroke="#fff" stroke-width="6" stroke-dasharray="4 2" d="M985 560v18M1020 560v18M1055 560v18"/>
+    <path fill="none" stroke="#032c47" stroke-width="3" d="M985 578Q1050 632 1116 580M1020 578Q1080 622 1146 580M1055 578Q1110 612 1176 580"/>
+
+    <path stroke="#c8462f" stroke-width="10" stroke-dasharray="5 2" d="M1116 580v44M1146 580v44M1176 580v44M1212 586v38"/>
+    <rect x="1092" y="620" width="140" height="106" rx="4" fill="#dcebf1"/><path fill="#b6d1dc" d="M1092 700H1232V722a4 4 0 0 1-4 4H1096a4 4 0 0 1-4-4z"/>
+    <path stroke="#8fb4c3" stroke-width="7" d="M1106 640v52M1118 640v52M1130 640v52M1142 640v52M1154 640v52M1166 640v52"/>
+    <rect x="1182" y="642" width="38" height="28" rx="2" fill="#ffe100"/><path d="M1203 645l-9 12h7l-3 10 10-13h-7z" fill="#0a5c86"/>
+    <rect x="1080" y="726" width="164" height="14" fill="#7fa3b1"/>
+
+    <path fill="#0a4a70" d="M1286 540H1586V740H1286z"/><path fill="#fff" d="M1270 524H1600V544H1270z"/><path fill="#ffe100" d="M1270 544H1600V550H1270z"/>
+    <path fill="none" stroke="#032c47" stroke-width="12" d="M1212 584H1300"/><path fill="none" stroke="#ffe100" stroke-width="6" d="M1212 584H1560M1334 584v28M1384 584v28M1434 584v28M1484 584v28M1534 584v28"/>
+    <use href="#g-kubikel" x="1312" y="610" width="44" height="130"/><use href="#g-kubikel" x="1362" y="610" width="44" height="130"/><use href="#g-kubikel" x="1412" y="610" width="44" height="130"/><use href="#g-kubikel" x="1462" y="610" width="44" height="130"/><use href="#g-kubikel" x="1512" y="610" width="44" height="130"/>
+
+    <path fill="#04324f" d="M0 740H1600V900H0z"/><path fill="#3fb3dd" d="M0 740H1600V745H0z"/>
+    <g class="g-kabel">
+      <path d="M1334 745V762Q1334 770 1326 770H363Q355 770 355 762V745"/><path d="M1384 745V776Q1384 784 1376 784H303Q295 784 295 776V745"/><path d="M1434 745V790Q1434 798 1426 798H243Q235 798 235 790V745"/><path d="M1484 745V804Q1484 812 1476 812H183Q175 812 175 804V745"/><path d="M1534 745V818Q1534 826 1526 826H123Q115 826 115 818V745"/>
+    </g>
+    <g class="g-pulsa">
+      <path d="M1334 745V762Q1334 770 1326 770H363Q355 770 355 762V745"/><path d="M1384 745V776Q1384 784 1376 784H303Q295 784 295 776V745"/><path d="M1434 745V790Q1434 798 1426 798H243Q235 798 235 790V745"/><path d="M1484 745V804Q1484 812 1476 812H183Q175 812 175 804V745"/><path d="M1534 745V818Q1534 826 1526 826H123Q115 826 115 818V745"/>
+    </g>
+    <use href="#g-rumah" x="90" y="688" width="50" height="52"/><use href="#g-rumah" x="150" y="688" width="50" height="52"/><use href="#g-rumah" x="210" y="688" width="50" height="52"/><use href="#g-rumah" x="270" y="688" width="50" height="52"/><use href="#g-rumah" x="330" y="688" width="50" height="52"/>
+    <g class="g-label"><text x="235" y="866">Pelanggan</text><text x="800" y="866">Transmisi</text><text x="1162" y="866">Trafo gardu induk</text><text x="1434" y="866">Kubikel 20 kV</text></g>
+  </svg>
+
   <div class="gerbang-isi">
-    <p class="unit">PLN UP2D Jawa Timur</p>
     <h1>Monitoring HAR kubikel 20 kV</h1>
-    <p>Status pemeliharaan, jadwal padam, dan beban seluruh trafo gardu induk.</p>
+    <p class="g-ajakan">Pantau pemeliharaan, jadwal padam, dan beban trafo gardu induk se-Jawa Timur.</p>
     <form class="masuk" id="form-masuk">
       <label for="sandi">Kata sandi</label>
       <input type="password" id="sandi" autocomplete="current-password" required autofocus>
       <button class="tombol utama-tombol" type="submit" id="masuk">Buka dashboard</button>
+      <p class="g-galat" id="gerbang-galat" role="alert" hidden></p>
+      <p class="g-catatan">Belum punya kata sandi? Hubungi Bidang Perencanaan.</p>
     </form>
-    <p class="kecil">Data tersimpan dalam keadaan terkunci dan hanya terbuka di perangkat Anda. Minta kata sandinya ke Bidang Perencanaan.</p>
-    <p class="galat" id="gerbang-galat" role="alert" hidden></p>
   </div>
-  <div class="gerbang-bus" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 </div>
 
 <div class="aplikasi" id="aplikasi" hidden>
