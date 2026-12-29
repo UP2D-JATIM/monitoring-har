@@ -75,7 +75,8 @@
     const jam = kapan && new Intl.DateTimeFormat('id-ID', {day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'}).format(kapan);
     $('waktu').textContent = sibuk ? 'Membuka data…' : jam ? 'Data per ' + jam : '';
     $('muat').disabled = $('masuk').disabled = sibuk;
-    $('masuk').textContent = sibuk ? 'Membuka data…' : 'Buka dashboard';
+    $('masuk').title = sibuk ? 'Membuka data' : 'Masuk'; $('masuk').setAttribute('aria-label', $('masuk').title);
+    $('masuk').querySelector('use').setAttribute('href', sibuk ? '#i-muat' : '#i-masuk');
     $('galat').hidden = $('gerbang-galat').hidden = $('gerbang-info').hidden = true;
     $('gerbang').classList.toggle('membuka', sibuk); $('gerbang').classList.toggle('gagal', !!kode);
     if (kode) { const g = $(kapan ? 'galat' : 'gerbang-galat'); g.hidden = false; g.textContent = (PESAN[kode] || PESAN.LAIN) + (kapan ? ' Angka di bawah masih dari data sebelumnya.' : ''); }

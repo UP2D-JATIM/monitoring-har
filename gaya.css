@@ -38,7 +38,7 @@ button,input,select{font:inherit;color:inherit}
 .utama-tombol:hover{background:#ffec5c}
 .masuk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;width:min(100%,500px);margin-top:8px;padding:20px 22px;border-radius:8px;border:1px solid rgba(255,255,255,.38);background:rgba(0,48,82,.46);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);color:#fff;box-shadow:0 18px 44px rgba(0,35,60,.28)}
 .masuk label,#pengguna{grid-column:1/-1}
-.masuk label{font-weight:600}
+#masuk{display:grid;place-items:center;width:52px;padding:0}
 .masuk input{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.62);border-radius:4px;color:#fff;padding:11px 14px;font-size:17px;min-width:0;color-scheme:dark}
 .masuk input:hover,.masuk input:focus{background:rgba(255,255,255,.2)}
 /* isian otomatis peramban: tetap tembus pandang */
@@ -62,7 +62,7 @@ button,input,select{font:inherit;color:inherit}
   .gerbang-isi{padding-bottom:20px;max-width:none}
   .g-label{display:none}
 }
-@media (max-width:480px){.masuk{grid-template-columns:minmax(0,1fr)}.g-kepala{font-size:13px}.g-kepala b{font-size:17px}}
+@media (max-width:480px){.g-kepala{font-size:13px}.g-kepala b{font-size:17px}}
 @media (prefers-reduced-motion:no-preference){
   @keyframes g-terbit{from{transform:translateY(260px)}}
   @keyframes g-alir{to{stroke-dashoffset:-240}}
@@ -101,10 +101,10 @@ button,input,select{font:inherit;color:inherit}
 .atas .tombol{border-color:#9cc6da;font-weight:500}
 .atas .tombol:hover{background:#e1f0f7}
 .atas .ikon{flex:none;display:grid;place-items:center;width:38px;height:38px;padding:0}
-.ikon svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ikon svg,#masuk svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .sapa{min-width:0;margin:0 8px 0 0;max-width:300px;font-size:13px;line-height:1.25;text-align:right;color:#416b7f}
 .sapa strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px;font-weight:700;color:#00517d}
-@media (prefers-reduced-motion:no-preference){@keyframes putar{to{transform:rotate(360deg)}}#muat:disabled svg{animation:putar .9s linear infinite}}
+@media (prefers-reduced-motion:no-preference){@keyframes putar{to{transform:rotate(360deg)}}#muat:disabled svg,#masuk:disabled svg{animation:putar .9s linear infinite}}
 #buka-menu{display:none;background:#00517f;border-color:#00517f;color:#fff}
 #buka-menu:hover{background:#0072a8}
 .cari{flex:1;position:relative;max-width:620px;margin-right:auto;min-width:0}

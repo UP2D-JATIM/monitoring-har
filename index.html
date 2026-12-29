@@ -9,10 +9,10 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23063043'/%3E%3Cpath d='M4 10h24M10 10v14M22 10v14' stroke='%23ffe234' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@75..100,400..700&display=swap">
-<link rel="stylesheet" href="gaya.css?v=10">
-<script src="data.js?v=10" defer></script>
-<script src="hitung.js?v=10" defer></script>
-<script src="tampilan.js?v=10" defer></script>
+<link rel="stylesheet" href="gaya.css?v=11">
+<script src="data.js?v=11" defer></script>
+<script src="hitung.js?v=11" defer></script>
+<script src="tampilan.js?v=11" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -26,7 +26,7 @@
   <symbol id="i-jam" viewBox="0 0 24 24"><circle class="isi" cx="12" cy="12" r="8.500"/><path d="M12 7v5.200l3.400 2"/></symbol>
   <symbol id="i-selesai" viewBox="0 0 24 24"><rect class="isi" x="5" y="4.500" width="14" height="16" rx="2.200"/><path d="M9 4.500a1.500 1.500 0 0 1 1.500-1.500h3A1.500 1.500 0 0 1 15 4.500V6H9zM8.700 13.300l2.300 2.300 4.400-4.700"/></symbol>
   <symbol id="i-keluar" viewBox="0 0 24 24"><path d="M13.500 4H6.500A2 2 0 0 0 4.500 6v12a2 2 0 0 0 2 2h7"/><path d="M10 12h10M16.300 8.200L20 12l-3.700 3.800"/></symbol>
-  <symbol id="i-muat" viewBox="0 0 24 24"><path d="M19.500 12a7.500 7.500 0 1 1-2.300-5.400L19.500 9"/><path d="M19.500 4.300V9h-4.700"/></symbol>
+  <symbol id="i-masuk" viewBox="0 0 24 24"><path d="M10.500 4h7a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-7"/><path d="M4 12h10.500M10.800 8.200l3.700 3.800-3.700 3.800"/></symbol> viewBox="0 0 24 24"><path d="M19.500 12a7.500 7.500 0 1 1-2.300-5.400L19.500 9"/><path d="M19.500 4.300V9h-4.700"/></symbol>
   <symbol id="i-bulan" viewBox="0 0 24 24"><path class="isi" d="M19.800 14.300A8.200 8.200 0 1 1 9.700 4.200a6.700 6.700 0 0 0 10.100 10.100z"/></symbol>
   <symbol id="i-matahari" viewBox="0 0 24 24"><circle class="isi" cx="12" cy="12" r="4"/><path d="M12 2.800v2.200M12 19v2.200M2.800 12h2.200M19 12h2.200M5.500 5.500l1.500 1.500M17 17l1.500 1.500M18.500 5.500L17 7M7 17l-1.500 1.500"/></symbol>
   <symbol id="i-panduan" viewBox="0 0 24 24"><path class="isi" d="M12 6.500C10 4.900 7 4.300 3.500 4.500v13.800c3.500-.2 6.500.4 8.500 2 2-1.600 5-2.200 8.500-2V4.500C17 4.300 14 4.900 12 6.500z"/><path d="M12 6.500v13.800M6.500 9.200c1.100 0 2 .2 2.900.500M6.500 12.700c1.100 0 2 .2 2.900.500M17.500 9.200c-1.100 0-2 .2-2.900.500M17.500 12.700c-1.100 0-2 .2-2.900.500"/></symbol>
@@ -115,9 +115,9 @@
       <input type="text" id="pengguna" data-v2 autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="30" required autofocus>
       <label for="sandi">Kata sandi</label>
       <input type="password" id="sandi" autocomplete="current-password" required>
-      <button class="tombol utama-tombol" type="submit" id="masuk">Buka dashboard</button>
+      <button class="tombol utama-tombol" type="submit" id="masuk" aria-label="Masuk" title="Masuk"><svg width="26" height="26" aria-hidden="true"><use href="#i-masuk"/></svg></button>
       <p class="g-galat" id="gerbang-galat" role="alert" hidden></p>
-      <p class="g-info" id="gerbang-info" role="status" hidden>Anda keluar otomatis karena tidak ada kegiatan selama 15 menit. Silakan masuk lagi.</p>
+      <p class="g-info" id="gerbang-info" role="status" hidden>Keluar otomatis: 15 menit tanpa kegiatan.</p>
       <p class="g-catatan">Belum punya akun atau lupa kata sandi? Hubungi Bidang Perencanaan.</p>
     </form>
   </div>
