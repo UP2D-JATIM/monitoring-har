@@ -95,6 +95,8 @@ button,input,select{font:inherit;color:inherit}
 .atas{box-sizing:border-box;min-height:var(--kepala);display:flex;gap:8px;align-items:center;position:sticky;top:0;z-index:20;margin:0 calc(-1*var(--pad));padding:8px var(--pad);background:#fff;color:#00517d;border-bottom:5px solid #ffe100}
 .atas .tombol{border-color:#9cc6da;font-weight:500}
 .atas .tombol:hover{background:#e1f0f7}
+.atas .ke-input{background:#ffe100;border-color:#ffe100;color:#00324f;font-weight:700;text-decoration:none}
+.atas .ke-input:hover{background:#ffec5c}
 #buka-menu{display:none;background:#00517f;border-color:#00517f;color:#fff}
 #buka-menu:hover{background:#0072a8}
 .cari{flex:1;position:relative;max-width:620px;margin-right:auto;min-width:0}
@@ -269,3 +271,4 @@ th button:hover,th[aria-sort] button{color:var(--teks);text-decoration:underline
   .aplikasi{display:block}.gulir{max-height:none;overflow:visible}
   *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
+@media (max-width:480px){.atas{gap:8px 4px}.atas .tombol{padding:7px 6px;font-size:13px;font-stretch:78%}}
