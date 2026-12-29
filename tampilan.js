@@ -37,12 +37,56 @@ addEventListener('scroll', () => { tip.hidden = true; }, true);
 const BAGIAN = [...document.querySelectorAll('.bagian')].map((s) => s.id);
 const menu = (buka) => { $('sisi').classList.toggle('buka', buka); $('tirai').hidden = !buka; $('buka-menu').setAttribute('aria-expanded', String(buka)); };
 const tampil = () => {
-  const id = BAGIAN.includes(location.hash.slice(1)) ? location.hash.slice(1) : BAGIAN[0];
+  const rute = location.hash.slice(1), isian = rute.startsWith('input-') && Object.hasOwn(MASUKAN, rute.slice(6)) ? rute.slice(6) : '';
+  const id = isian ? 'input' : BAGIAN.includes(rute) && rute !== 'input' ? rute : BAGIAN[0], hal = isian ? rute : id;
   tip.hidden = true;
   document.querySelectorAll('.bagian').forEach((s) => { s.hidden = s.id !== id; });
-  document.querySelectorAll('.sisi nav a').forEach((a) => a.hash === '#' + id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  document.querySelectorAll('.sisi nav a').forEach((a) => a.hash === '#' + hal ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  if (isian) { subInput(true); bukaInput(isian); }
   menu(false); scrollTo(0, 0); dash.gambarSemua();
 };
+
+/* ---------- input data: halaman Google Apps Script di dalam bingkai ---------- */
+const ALAMAT_INPUT = 'https://script.google.com/macros/s/AKfycbxtDUttqUyA-YMJ_btJjY1BSoJGBooezLkD6kfdI_3IWmpk-TVjSBQbwJ5ODYEwhcQ8/exec';
+const ASAL_INPUT = /^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/;
+const MASUKAN = {
+  realisasi: ['Realisasi HAR', 'Pilih trafo, lalu isi tanggal HAR. Sheet Perencanaan dan Dashboard ikut berubah lewat rumusnya.'],
+  draft: ['InputDraft', 'Jadwal pekerjaan padam. Gardu induk, trafo, manuver kopel, dan rekomendasi hari dihitung oleh spreadsheet.'],
+  rob: ['Draft ROB', 'Jadwal padam UPT/UP2B setahun. Gardu induk, trafo, UPT, dan UP3 dihitung oleh spreadsheet.'],
+  rencana: ['Perencanaan', 'Ubah keterangan, siklus, UPT, dan riwayat HAR 2021 sampai 2024. HAR 2025 ke atas diisi lewat menu Realisasi HAR.'],
+  kopel: ['Kopel', 'Kemampuan manuver kopel antartrafo. Persen beban: kuning mulai 80%, merah mulai 100%.'],
+  aset: ['Master aset', 'Data kubikel 20 kV per gardu induk. Pilih satu kubikel untuk melihat semua datanya.'],
+  beban: ['Beban trafo', 'Beban tertinggi trafo dan penyulang. Persen I nom: kuning mulai 60%, merah mulai 80%.']
+};
+let bingkai = null, lawan = null, isianKini = '', batasTunggu;
+const subInput = (buka) => { $('sub-input').hidden = !buka; $('buka-input').setAttribute('aria-expanded', String(buka)); };
+const kirimInput = () => { if (lawan) lawan.jendela.postMessage({har: 'tampil', tab: isianKini, tema: document.documentElement.dataset.tema}, lawan.asal); };
+const tutupInput = () => { clearTimeout(batasTunggu); if (bingkai) bingkai.remove(); bingkai = lawan = null; };
+const bukaInput = (nama) => {
+  isianKini = nama; $('input-kabar').hidden = true;
+  $('input-judul').textContent = MASUKAN[nama][0]; $('input-info').textContent = MASUKAN[nama][1];
+  if ($('aplikasi').hidden) return;
+  if (bingkai) return kirimInput();
+  $('input-tunggu').hidden = false; $('input-tunggu').textContent = 'Membuka halaman input' + String.fromCharCode(8230);
+  bingkai = el('iframe'); bingkai.title = 'Input data HAR'; bingkai.src = ALAMAT_INPUT + '?web=1';
+  $('bingkai').prepend(bingkai);
+  batasTunggu = setTimeout(() => { $('input-tunggu').textContent = 'Halaman input belum terbuka.\nPastikan peramban ini sudah masuk ke akun Google yang punya izin, lalu muat ulang halaman ini.\nBisa juga lewat tautan Buka di tab baru di bawah.'; }, 20000);
+};
+/* Pesan hanya diterima dari jendela di dalam bingkai input. */
+const dariBingkai = (w) => { for (let i = 0; i < 5 && bingkai; i++) { if (w === bingkai.contentWindow) return true; if (w === w.parent) return false; w = w.parent; } return false; };
+addEventListener('message', (e) => {
+  if (!e.data || !ASAL_INPUT.test(e.origin) || !dariBingkai(e.source)) return;
+  if (e.data.har === 'siap') { lawan = {jendela: e.source, asal: e.origin}; clearTimeout(batasTunggu); $('input-tunggu').hidden = true; kirimInput(); }
+  if (e.data.har === 'tertahan' && Object.hasOwn(MASUKAN, e.data.tab) && e.data.tab !== isianKini) {
+    history.replaceState(null, '', '#input-' + e.data.tab); tampil();
+    $('input-kabar').textContent = 'Simpan atau batalkan dulu isian yang sedang terbuka, lalu pindah menu.'; $('input-kabar').hidden = false;
+  }
+});
+$('buka-input').addEventListener('click', () => { const b = $('sub-input').hidden; subInput(b); if (b) $('sub-input').scrollIntoView({block: 'nearest'}); });
+$('input-luar').href = ALAMAT_INPUT;
+$('keluar').addEventListener('click', tutupInput);
+dash.onData(() => { if (location.hash.startsWith('#input-') && !bingkai) tampil(); });
+
 const buka = (id) => { if (location.hash === '#' + id) tampil(); else location.hash = id; };
 addEventListener('hashchange', tampil);
 $('buka-menu').addEventListener('click', () => { menu(true); document.querySelector('.sisi nav a').focus(); });
@@ -52,7 +96,7 @@ addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('sisi').classLi
 const tema = (t) => { document.documentElement.dataset.tema = t; $('tema').textContent = t === 'gelap' ? 'Mode terang' : 'Mode gelap'; };
 let temaAwal = 'terang'; try { temaAwal = localStorage.getItem('tema') === 'gelap' ? 'gelap' : 'terang'; } catch (e) { /* penyimpanan diblokir */ }
 tema(temaAwal);
-$('tema').addEventListener('click', () => { const t = document.documentElement.dataset.tema === 'gelap' ? 'terang' : 'gelap'; tema(t); try { localStorage.setItem('tema', t); } catch (e) { /* penyimpanan diblokir */ } });
+$('tema').addEventListener('click', () => { const t = document.documentElement.dataset.tema === 'gelap' ? 'terang' : 'gelap'; tema(t); kirimInput(); try { localStorage.setItem('tema', t); } catch (e) { /* penyimpanan diblokir */ } });
 
 /* ---------- papan mimic ---------- */
 const teksTrafo = (r, b) => r.id + '\n' + r.status + (r.bulan === null ? '' : ', ' + r.bulan + ' bulan') + (b === undefined ? '' : '\nBeban ' + nf.format(b) + '%') + '\n' + r.prioritas + '\n' + (r.terjadwal ? 'Padam ' + (tgl(r.jadwal) || 'terjadwal') : 'Belum terjadwal');
