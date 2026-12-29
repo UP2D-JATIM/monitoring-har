@@ -9,10 +9,10 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23063043'/%3E%3Cpath d='M4 10h24M10 10v14M22 10v14' stroke='%23ffe234' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@75..100,400..700&display=swap">
-<link rel="stylesheet" href="gaya.css?v=7">
-<script src="data.js?v=7" defer></script>
-<script src="hitung.js?v=7" defer></script>
-<script src="tampilan.js?v=7" defer></script>
+<link rel="stylesheet" href="gaya.css?v=8">
+<script src="data.js?v=8" defer></script>
+<script src="hitung.js?v=8" defer></script>
+<script src="tampilan.js?v=8" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -25,6 +25,9 @@
   <symbol id="i-input" viewBox="0 0 24 24"><path class="isi" d="M4 19.800l1-4.300L15.800 4.700a1.900 1.900 0 0 1 2.700 0l.8.800a1.900 1.900 0 0 1 0 2.700L8.500 19z"/><path d="M13.800 6.700l3.500 3.500M13 20.500h7.500"/></symbol>
   <symbol id="i-jam" viewBox="0 0 24 24"><circle class="isi" cx="12" cy="12" r="8.500"/><path d="M12 7v5.200l3.400 2"/></symbol>
   <symbol id="i-selesai" viewBox="0 0 24 24"><rect class="isi" x="5" y="4.500" width="14" height="16" rx="2.200"/><path d="M9 4.500a1.500 1.500 0 0 1 1.500-1.500h3A1.500 1.500 0 0 1 15 4.500V6H9zM8.700 13.300l2.300 2.300 4.400-4.700"/></symbol>
+  <symbol id="i-muat" viewBox="0 0 24 24"><path d="M19.500 12a7.500 7.500 0 1 1-2.300-5.400L19.500 9"/><path d="M19.500 4.300V9h-4.700"/></symbol>
+  <symbol id="i-bulan" viewBox="0 0 24 24"><path class="isi" d="M19.800 14.300A8.200 8.200 0 1 1 9.700 4.200a6.700 6.700 0 0 0 10.100 10.100z"/></symbol>
+  <symbol id="i-matahari" viewBox="0 0 24 24"><circle class="isi" cx="12" cy="12" r="4"/><path d="M12 2.800v2.200M12 19v2.200M2.800 12h2.200M19 12h2.200M5.500 5.500l1.500 1.500M17 17l1.500 1.500M18.500 5.500L17 7M7 17l-1.500 1.500"/></symbol>
   <symbol id="i-panduan" viewBox="0 0 24 24"><path class="isi" d="M12 6.500C10 4.900 7 4.300 3.500 4.500v13.800c3.500-.2 6.500.4 8.500 2 2-1.600 5-2.200 8.500-2V4.500C17 4.300 14 4.900 12 6.500z"/><path d="M12 6.500v13.800M6.500 9.200c1.100 0 2 .2 2.900.500M6.500 12.700c1.100 0 2 .2 2.900.500M17.500 9.200c-1.100 0-2 .2-2.900.500M17.500 12.700c-1.100 0-2 .2-2.900.500"/></symbol>
       <symbol id="g-menara" viewBox="0 0 200 420">
         <path fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" d="M62 420L88 200V60L100 14L112 60V200L138 420M88 76L22 92L88 104M112 76L178 92L112 104M88 124L10 140L88 152M112 124L190 140L112 152M88 172L22 188L88 200M112 172L178 188L112 200"/>
@@ -143,7 +146,6 @@
     </nav>
     <svg class="sisi-gambar" width="276" height="112" viewBox="0 0 276 112" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#4fbde6" d="M0 112V84L60 58L104 78L160 40L222 80L276 62V112z"/><path fill="#0a6a99" d="M0 112V98Q80 80 150 94T276 92V112z"/><path d="M0 40Q90 62 178 32M0 52Q90 76 174 44M226 32Q250 38 276 36M230 44Q250 52 276 50" fill="none" stroke="#032c47" stroke-width="1.5"/><g class="g-arus g-kecil"><path d="M0 40Q90 62 178 32L226 32Q250 38 290 36"/><path d="M0 52Q90 76 174 44L230 44Q250 52 290 50"/></g><use href="#g-menara" x="176" y="10" width="49" height="102"/><use href="#g-rumah" x="24" y="78" width="33" height="34"/><use href="#g-rumah" x="64" y="78" width="33" height="34"/><use href="#g-rumah" x="104" y="78" width="33" height="34"/></svg>
     <div class="sisi-kaki">
-      <span id="siapa" hidden></span>
       <span id="waktu" role="status"></span>
       <a id="tautan-sheet" hidden target="_blank" rel="noopener">Buka spreadsheet</a>
     </div>
@@ -157,8 +159,9 @@
         <input type="search" id="cari" role="combobox" aria-expanded="false" aria-controls="hasil" aria-autocomplete="list" autocomplete="off" placeholder="Cari trafo, gardu induk, atau pekerjaan" aria-label="Cari trafo, gardu induk, atau pekerjaan">
         <div class="hasil" id="hasil" role="listbox" aria-label="Hasil pencarian" hidden></div>
       </div>
-      <button class="tombol" type="button" id="muat">Muat ulang</button>
-      <button class="tombol" type="button" id="tema">Mode terang</button>
+      <p class="sapa" id="sapa" hidden>Selamat datang, <strong id="siapa"></strong></p>
+      <button class="tombol ikon" type="button" id="muat" aria-label="Muat ulang" title="Muat ulang"><svg width="22" height="22" aria-hidden="true"><use href="#i-muat"/></svg></button>
+      <button class="tombol ikon" type="button" id="tema" aria-label="Mode terang" title="Mode terang"><svg width="22" height="22" aria-hidden="true"><use href="#i-matahari"/></svg></button>
       <button class="tombol" type="button" id="keluar">Keluar</button>
     </header>
     <p class="galat" id="galat" role="alert" hidden></p>

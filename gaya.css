@@ -92,10 +92,15 @@ button,input,select{font:inherit;color:inherit}
 .sisi-kaki{flex:none;background:#04324f;border-top:4px solid #3fb3dd;padding:12px 20px 16px;display:grid;gap:4px;font-size:14px;color:#d5eef8}
 .sisi-kaki a{color:#ffe100;text-underline-offset:3px}
 @media (max-height:740px){.sisi-gambar{display:none}.sisi-kaki{margin-top:auto;padding:8px 20px 10px}.sisi nav{padding-bottom:8px}.sisi h2{padding:7px 0 2px 56px}.sisi nav a{padding-top:2px;padding-bottom:2px}}
-.utama{padding:0 var(--pad) 60px;display:grid;gap:22px;align-content:start;min-width:0}
+.utama{padding:0 var(--pad) 60px;display:grid;grid-template-columns:minmax(0,1fr);gap:22px;align-content:start;min-width:0}
 .atas{box-sizing:border-box;min-height:var(--kepala);display:flex;gap:8px;align-items:center;position:sticky;top:0;z-index:20;margin:0 calc(-1*var(--pad));padding:8px var(--pad);background:#fff;color:#00517d;border-bottom:5px solid #ffe100}
 .atas .tombol{border-color:#9cc6da;font-weight:500}
 .atas .tombol:hover{background:#e1f0f7}
+.atas .ikon{flex:none;display:grid;place-items:center;width:38px;height:38px;padding:0}
+.ikon svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.sapa{min-width:0;margin:0 8px 0 0;max-width:300px;font-size:13px;line-height:1.25;text-align:right;color:#416b7f}
+.sapa strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px;font-weight:700;color:#00517d}
+@media (prefers-reduced-motion:no-preference){@keyframes putar{to{transform:rotate(360deg)}}#muat:disabled svg{animation:putar .9s linear infinite}}
 #buka-menu{display:none;background:#00517f;border-color:#00517f;color:#fff}
 #buka-menu:hover{background:#0072a8}
 .cari{flex:1;position:relative;max-width:620px;margin-right:auto;min-width:0}
@@ -196,7 +201,7 @@ input::placeholder{color:var(--redup);opacity:1}
 /* angka utama */
 .meter{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .meter a{position:relative;overflow:hidden;color:#fff;text-decoration:none;padding:14px 18px 15px;border-radius:8px;display:grid;align-content:start}
-.meter a>span{font-weight:600;font-size:17px}
+.meter a>span{font-weight:600;font-size:17px;padding-right:40px}
 .meter a:hover>span{text-decoration:underline;text-underline-offset:4px}
 .meter a>svg{position:absolute;right:12px;top:12px;width:42px;height:42px;stroke-width:1.5;opacity:.9}
 .meter strong{font-size:58px;line-height:1.08;font-weight:700;font-stretch:78%;font-variant-numeric:tabular-nums}
@@ -295,10 +300,12 @@ th button:hover,th[aria-sort] button{color:var(--teks);text-decoration:underline
 @media (max-width:760px){
   .atas{flex-wrap:wrap;gap:8px 6px}.atas .tombol{padding:7px 9px;font-stretch:84%}
   .cari{order:9;flex-basis:100%;max-width:none}
+  .sapa{order:8;flex-basis:100%;max-width:none;margin:0;text-align:left;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sapa strong{display:inline;font-size:inherit}
+  .atas .ikon{width:36px;height:36px;padding:0}
   #buka-menu{margin-right:auto}
   .panel,.mimic{padding:16px 14px}
   .meter{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .meter{gap:8px}.meter a{padding:11px 13px}.meter strong{font-size:44px}.meter a>svg{width:32px;height:32px;right:8px;top:8px}
+  .meter{gap:8px}.meter a{padding:11px 13px}.meter a>span{padding-right:30px}.meter strong{font-size:44px}.meter a>svg{width:32px;height:32px;right:8px;top:8px}
   .judul{padding:20px 18px 142px;min-height:0}.judul>svg{width:100%;height:112px}.judul h1,.judul p{max-width:none}
   .busbar{display:none}
   .cabang-cabang{grid-template-columns:minmax(0,1fr);border-left:6px solid var(--kuning);gap:20px}
@@ -313,4 +320,4 @@ th button:hover,th[aria-sort] button{color:var(--teks);text-decoration:underline
   .aplikasi{display:block}.gulir{max-height:none;overflow:visible}
   *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
-@media (max-width:480px){.atas{gap:8px 4px}.atas .tombol{padding:7px 6px;font-size:13px;font-stretch:78%}}
+@media (max-width:480px){.atas{gap:8px 4px}.atas .tombol{padding:7px 6px;font-size:13px;font-stretch:78%}.atas .ikon{padding:0}}

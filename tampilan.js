@@ -93,7 +93,7 @@ $('buka-menu').addEventListener('click', () => { menu(true); document.querySelec
 $('tirai').addEventListener('click', () => menu(false));
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('sisi').classList.contains('buka')) { menu(false); $('buka-menu').focus(); } });
 
-const tema = (t) => { document.documentElement.dataset.tema = t; $('tema').textContent = t === 'gelap' ? 'Mode terang' : 'Mode gelap'; };
+const tema = (t) => { document.documentElement.dataset.tema = t; const nama = t === 'gelap' ? 'Mode terang' : 'Mode gelap'; $('tema').title = nama; $('tema').setAttribute('aria-label', nama); $('tema').querySelector('use').setAttribute('href', t === 'gelap' ? '#i-matahari' : '#i-bulan'); };
 let temaAwal = 'terang'; try { temaAwal = localStorage.getItem('tema') === 'gelap' ? 'gelap' : 'terang'; } catch (e) { /* penyimpanan diblokir */ }
 tema(temaAwal);
 $('tema').addEventListener('click', () => { const t = document.documentElement.dataset.tema === 'gelap' ? 'terang' : 'gelap'; tema(t); kirimInput(); try { localStorage.setItem('tema', t); } catch (e) { /* penyimpanan diblokir */ } });

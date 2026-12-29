@@ -105,8 +105,12 @@
       }));
       simpan = baru; kapan = new Date(r.dibuat); sandi = kataSandi; pengguna = nama; $('sandi').value = '';
       const lengkap = r.pengguna && Object.hasOwn(r.pengguna, nama) ? String(r.pengguna[nama]) : '';
-      $('siapa').textContent = lengkap ? 'Masuk sebagai ' + lengkap : ''; $('siapa').hidden = !lengkap;
-      if (pertama) sambut(lengkap);
+      $('siapa').textContent = $('siapa').title = lengkap; $('sapa').hidden = !lengkap;
+      if (pertama) {
+        /* setiap kali masuk, mulai dari Ringkasan */
+        history.replaceState(null, '', '#ringkasan'); dispatchEvent(new Event('hashchange'));
+        sambut(lengkap);
+      }
       $('tautan-sheet').hidden = !/^https:\/\/docs\.google\.com\//.test(r.sheet || ''); if (r.sheet) $('tautan-sheet').href = r.sheet;
     } catch (e) {
       kode = e.kode || 'LAIN'; if (!e.kode) console.error(e);
@@ -120,7 +124,7 @@
 
   const keluar = () => {
     if (sibuk) return;
-    sandi = pengguna = ''; simpan = {}; kapan = null; tutupSambut(); $('siapa').textContent = ''; $('tautan-sheet').removeAttribute('href');
+    sandi = pengguna = ''; simpan = {}; kapan = null; tutupSambut(); $('siapa').textContent = $('siapa').title = ''; $('sapa').hidden = true; $('tautan-sheet').removeAttribute('href');
     if ($('rinci').open) $('rinci').close();
     $('rinci-isi').replaceChildren(); $('hasil').replaceChildren();
     gambarSemua(); $('aplikasi').hidden = true; $('gerbang').hidden = false; tulisStatus(''); $($('pengguna').disabled ? 'sandi' : 'pengguna').focus();
