@@ -9,10 +9,10 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23063043'/%3E%3Cpath d='M4 10h24M10 10v14M22 10v14' stroke='%23ffe234' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@75..100,400..700&display=swap">
-<link rel="stylesheet" href="gaya.css?v=6">
-<script src="data.js?v=6" defer></script>
-<script src="hitung.js?v=6" defer></script>
-<script src="tampilan.js?v=6" defer></script>
+<link rel="stylesheet" href="gaya.css?v=7">
+<script src="data.js?v=7" defer></script>
+<script src="hitung.js?v=7" defer></script>
+<script src="tampilan.js?v=7" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -107,11 +107,13 @@
     <h1>Monitoring HAR kubikel 20 kV</h1>
     <p class="g-ajakan">Pantau pemeliharaan, jadwal padam, dan beban trafo gardu induk se-Jawa Timur.</p>
     <form class="masuk" id="form-masuk">
+      <label for="pengguna" data-v2>Username</label>
+      <input type="text" id="pengguna" data-v2 autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="30" required autofocus>
       <label for="sandi">Kata sandi</label>
-      <input type="password" id="sandi" autocomplete="current-password" required autofocus>
+      <input type="password" id="sandi" autocomplete="current-password" required>
       <button class="tombol utama-tombol" type="submit" id="masuk">Buka dashboard</button>
       <p class="g-galat" id="gerbang-galat" role="alert" hidden></p>
-      <p class="g-catatan">Belum punya kata sandi? Hubungi Bidang Perencanaan.</p>
+      <p class="g-catatan">Belum punya akun atau lupa kata sandi? Hubungi Bidang Perencanaan.</p>
     </form>
   </div>
 </div>
@@ -141,6 +143,7 @@
     </nav>
     <svg class="sisi-gambar" width="276" height="112" viewBox="0 0 276 112" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#4fbde6" d="M0 112V84L60 58L104 78L160 40L222 80L276 62V112z"/><path fill="#0a6a99" d="M0 112V98Q80 80 150 94T276 92V112z"/><path d="M0 40Q90 62 178 32M0 52Q90 76 174 44M226 32Q250 38 276 36M230 44Q250 52 276 50" fill="none" stroke="#032c47" stroke-width="1.5"/><g class="g-arus g-kecil"><path d="M0 40Q90 62 178 32L226 32Q250 38 290 36"/><path d="M0 52Q90 76 174 44L230 44Q250 52 290 50"/></g><use href="#g-menara" x="176" y="10" width="49" height="102"/><use href="#g-rumah" x="24" y="78" width="33" height="34"/><use href="#g-rumah" x="64" y="78" width="33" height="34"/><use href="#g-rumah" x="104" y="78" width="33" height="34"/></svg>
     <div class="sisi-kaki">
+      <span id="siapa" hidden></span>
       <span id="waktu" role="status"></span>
       <a id="tautan-sheet" hidden target="_blank" rel="noopener">Buka spreadsheet</a>
     </div>
@@ -154,7 +157,6 @@
         <input type="search" id="cari" role="combobox" aria-expanded="false" aria-controls="hasil" aria-autocomplete="list" autocomplete="off" placeholder="Cari trafo, gardu induk, atau pekerjaan" aria-label="Cari trafo, gardu induk, atau pekerjaan">
         <div class="hasil" id="hasil" role="listbox" aria-label="Hasil pencarian" hidden></div>
       </div>
-      <a class="tombol ke-input" href="#input-realisasi">Input data</a>
       <button class="tombol" type="button" id="muat">Muat ulang</button>
       <button class="tombol" type="button" id="tema">Mode terang</button>
       <button class="tombol" type="button" id="keluar">Keluar</button>
@@ -327,6 +329,7 @@
   </div>
 </div>
 
+<div class="sambut" id="sambut" role="status" hidden><svg width="24" height="24" aria-hidden="true"><use href="#i-selesai"/></svg><div><strong id="sambut-nama"></strong><span id="sambut-isi"></span></div><button type="button" id="sambut-tutup" aria-label="Tutup pesan">&times;</button></div>
 <dialog class="rinci" id="rinci" aria-labelledby="rinci-judul"><div id="rinci-isi"></div></dialog>
 <noscript><p style="padding:24px">Halaman ini membutuhkan JavaScript.</p></noscript>
 </body>

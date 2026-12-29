@@ -1,9 +1,11 @@
-/* Membuka data-terkunci.json dengan kata sandi, lalu menyimpan hasil hitungan di memori halaman.
+/* Membuka data-terkunci.json dengan username dan kata sandi, lalu menyimpan hasil hitungan di memori halaman.
+   Versi 2: tiap pengguna punya kunci sendiri. Versi 1 (satu kata sandi bersama) masih bisa dibuka.
    Kata sandi dan data tidak pernah ditulis ke penyimpanan peramban atau dikirim ke tempat lain. */
 (() => {
   const PESAN = {
     SANDI: 'Kata sandi tidak cocok. Periksa huruf besar dan kecilnya, lalu coba lagi.',
-    GANTI: 'Data terbaru memakai kata sandi baru. Tekan Keluar, lalu masuk dengan kata sandi yang baru.',
+    AKUN: 'Username atau kata sandi tidak cocok. Periksa lagi, lalu coba sekali lagi.',
+    GANTI: 'Akun atau kata sandi Anda berubah di data terbaru. Tekan Keluar, lalu masuk lagi.',
     KOSONG: 'Berkas data belum diunggah. Minta pengelola mengunggah data-terkunci.json.',
     RUSAK: 'Berkas data tidak bisa dibaca. Minta pengelola membuat dan mengunggahnya lagi.',
     PERAMBAN: 'Peramban ini terlalu lama untuk membuka data. Gunakan Chrome, Edge, Firefox, atau Safari versi terbaru.',
@@ -12,19 +14,37 @@
   const $ = (id) => document.getElementById(id);
   const salah = (kode) => Object.assign(new Error(kode), {kode});
   const L = {}, C = {}, D = {}, selesai = [];
-  let simpan = {}, sibuk = false, kapan = null, sandi = '';
+  let simpan = {}, sibuk = false, kapan = null, sandi = '', pengguna = '', tungguSambut;
 
   const bita = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
-  const buka = async (kataSandi) => {
-    if (!window.crypto || !crypto.subtle || !window.DecompressionStream) throw salah('PERAMBAN');
+  const ambil = async () => {
     const r = await fetch('data-terkunci.json', {cache: 'no-cache'});
     if (!r.ok) throw salah(r.status === 404 ? 'KOSONG' : 'LAIN');
-    let b, salt, iv, isi;
-    try { b = await r.json(); salt = bita(b.salt); iv = bita(b.iv); isi = bita(b.isi); if (b.versi !== 1 || !(b.putaran >= 1)) throw 0; } catch (e) { throw salah('RUSAK'); }
-    const dasar = await crypto.subtle.importKey('raw', new TextEncoder().encode(kataSandi), 'PBKDF2', false, ['deriveKey']);
-    const kunci = await crypto.subtle.deriveKey({name: 'PBKDF2', hash: 'SHA-256', salt, iterations: b.putaran}, dasar, {name: 'AES-GCM', length: 256}, false, ['decrypt']);
-    let padat;
-    try { padat = await crypto.subtle.decrypt({name: 'AES-GCM', iv}, kunci, isi); } catch (e) { throw salah('SANDI'); }
+    let b;
+    try { b = await r.json(); if (b.versi !== 1 && !(b.versi === 2 && Array.isArray(b.pengguna))) throw 0; } catch (e) { throw salah('RUSAK'); }
+    const v2 = b.versi === 2;
+    document.querySelectorAll('[data-v2]').forEach((e) => { e.hidden = !v2; if (e.id === 'pengguna') e.disabled = !v2; });
+    return b;
+  };
+  const huruf = new TextEncoder();
+  const kunciSandi = async (kataSandi, k) => crypto.subtle.deriveKey({name: 'PBKDF2', hash: 'SHA-256', salt: bita(k.salt), iterations: k.putaran}, await crypto.subtle.importKey('raw', huruf.encode(kataSandi), 'PBKDF2', false, ['deriveKey']), {name: 'AES-GCM', length: 256}, false, ['decrypt']);
+  const buka = async (nama, kataSandi) => {
+    if (!window.crypto || !crypto.subtle || !window.DecompressionStream) throw salah('PERAMBAN');
+    const b = await ambil();
+    let kunci, padat;
+    if (b.versi === 1) kunci = await kunciSandi(kataSandi, b);
+    else {
+      const id = new Uint8Array(await crypto.subtle.digest('SHA-256', huruf.encode(b.garam + '|' + nama)));
+      const p = b.pengguna.find((x) => x.id === btoa(String.fromCharCode(...id)));
+      if (!p) throw salah('AKUN');
+      let pribadi;
+      try { pribadi = await crypto.subtle.decrypt({name: 'AES-GCM', iv: bita(p.iv)}, await kunciSandi(kataSandi, p), bita(p.pribadi)); } catch (e) { throw salah('AKUN'); }
+      try {
+        const rsa = await crypto.subtle.importKey('pkcs8', pribadi, {name: 'RSA-OAEP', hash: 'SHA-256'}, false, ['decrypt']);
+        kunci = await crypto.subtle.importKey('raw', await crypto.subtle.decrypt({name: 'RSA-OAEP'}, rsa, bita(p.kunci)), 'AES-GCM', false, ['decrypt']);
+      } catch (e) { throw salah('RUSAK'); }
+    }
+    try { padat = await crypto.subtle.decrypt({name: 'AES-GCM', iv: bita(b.iv)}, kunci, bita(b.isi)); } catch (e) { throw salah(b.versi === 1 ? 'SANDI' : 'RUSAK'); }
     try { return JSON.parse(await new Response(new Blob([padat]).stream().pipeThrough(new DecompressionStream('gzip'))).text()); } catch (e) { throw salah('RUSAK'); }
   };
 
@@ -61,12 +81,21 @@
     if (kode) { const g = $(kapan ? 'galat' : 'gerbang-galat'); g.hidden = false; g.textContent = (PESAN[kode] || PESAN.LAIN) + (kapan ? ' Angka di bawah masih dari data sebelumnya.' : ''); }
   };
 
-  const muat = async (kataSandi) => {
+  const tutupSambut = () => { clearTimeout(tungguSambut); $('sambut').hidden = true; };
+  const sambut = (nama) => {
+    const n = data('ringkas'), belum = n.status === 'ok' ? n.data[0].belum : 0;
+    $('sambut-nama').textContent = 'Selamat datang' + (nama ? ', ' + nama : '');
+    $('sambut-isi').textContent = belum ? nf.format(belum) + ' trafo kritis belum punya jadwal padam.' : 'Semua trafo kritis sudah punya jadwal padam.';
+    if (n.status !== 'ok') $('sambut-isi').textContent = '';
+    $('sambut').hidden = false; clearTimeout(tungguSambut); tungguSambut = setTimeout(tutupSambut, 8000);
+  };
+
+  const muat = async (nama, kataSandi) => {
     if (sibuk) return;
     sibuk = true; tulisStatus('');
-    let kode = '';
+    let kode = ''; const pertama = !kapan;
     try {
-      const r = await buka(kataSandi);
+      const r = await buka(nama, kataSandi);
       const isi = (id) => r[['realisasi', 'usia', 'beban'].includes(id) ? 'dashboard' : id];
       const call = async (_, a) => a.range.includes('!L') ? r.beban_jenis : a.range.includes('!W') ? r.beban_persen : r.perencanaan;
       const baru = {};
@@ -74,11 +103,14 @@
         try { baru[id] = {status: 'ok', data: await L[id]({answer: isi(id), args: {range: id}, call})}; }
         catch (e) { console.error(id, e); baru[id] = {status: 'error', data: null}; }
       }));
-      simpan = baru; kapan = new Date(r.dibuat); sandi = kataSandi; $('sandi').value = '';
+      simpan = baru; kapan = new Date(r.dibuat); sandi = kataSandi; pengguna = nama; $('sandi').value = '';
+      const lengkap = r.pengguna && Object.hasOwn(r.pengguna, nama) ? String(r.pengguna[nama]) : '';
+      $('siapa').textContent = lengkap ? 'Masuk sebagai ' + lengkap : ''; $('siapa').hidden = !lengkap;
+      if (pertama) sambut(lengkap);
       $('tautan-sheet').hidden = !/^https:\/\/docs\.google\.com\//.test(r.sheet || ''); if (r.sheet) $('tautan-sheet').href = r.sheet;
     } catch (e) {
       kode = e.kode || 'LAIN'; if (!e.kode) console.error(e);
-      if (kode === 'SANDI' && kapan) kode = 'GANTI';
+      if ((kode === 'SANDI' || kode === 'AKUN') && kapan) kode = 'GANTI';
     }
     sibuk = false; tulisStatus(kode);
     if (kapan) { $('gerbang').hidden = true; $('aplikasi').hidden = false; } else $('sandi').select();
@@ -88,10 +120,10 @@
 
   const keluar = () => {
     if (sibuk) return;
-    sandi = ''; simpan = {}; kapan = null; $('tautan-sheet').removeAttribute('href');
+    sandi = pengguna = ''; simpan = {}; kapan = null; tutupSambut(); $('siapa').textContent = ''; $('tautan-sheet').removeAttribute('href');
     if ($('rinci').open) $('rinci').close();
     $('rinci-isi').replaceChildren(); $('hasil').replaceChildren();
-    gambarSemua(); $('aplikasi').hidden = true; $('gerbang').hidden = false; tulisStatus(''); $('sandi').focus();
+    gambarSemua(); $('aplikasi').hidden = true; $('gerbang').hidden = false; tulisStatus(''); $($('pengguna').disabled ? 'sandi' : 'pengguna').focus();
   };
 
   window.dash = {
@@ -103,8 +135,10 @@
   };
 
   document.addEventListener('DOMContentLoaded', () => {
-    $('form-masuk').addEventListener('submit', (e) => { e.preventDefault(); if ($('sandi').value) muat($('sandi').value); });
-    $('muat').addEventListener('click', () => muat(sandi));
+    $('form-masuk').addEventListener('submit', (e) => { e.preventDefault(); if ($('sandi').value) muat($('pengguna').disabled ? '' : $('pengguna').value.trim().toLowerCase(), $('sandi').value); });
+    $('sambut-tutup').addEventListener('click', tutupSambut);
+    ambil().then(() => { if ($('pengguna').disabled && document.activeElement === document.body) $('sandi').focus(); }).catch(() => {});
+    $('muat').addEventListener('click', () => muat(pengguna, sandi));
     $('keluar').addEventListener('click', keluar);
     let lebar = innerWidth, tunggu;
     addEventListener('resize', () => { if (innerWidth === lebar) return; lebar = innerWidth; clearTimeout(tunggu); tunggu = setTimeout(gambarSemua, 150); });
