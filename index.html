@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" data-tema="gelap">
+<html lang="id" data-tema="terang">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -22,13 +22,9 @@
   <symbol id="i-jadwal" viewBox="0 0 20 20"><path d="M3 5h14v12H3zM3 9h14M7 3v4M13 3v4"/></symbol>
   <symbol id="i-trafo" viewBox="0 0 20 20"><circle cx="10" cy="7" r="4"/><circle cx="10" cy="13" r="4"/></symbol>
   <symbol id="i-aset" viewBox="0 0 20 20"><path d="M4 3h12v14H4zM4 8h12M7 5.5h2M8 11v3M12 11v3"/></symbol>
+  <symbol id="i-jam" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5"/><path d="M10 5.5V10l3 2"/></symbol>
+  <symbol id="i-selesai" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5"/><path d="M6.5 10.2l2.5 2.5 4.8-5.2"/></symbol>
   <symbol id="i-panduan" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5"/><path d="M8 8a2 2 0 1 1 2 2.4V12M10 14.2v.2"/></symbol>
-</svg>
-
-<div class="gerbang" id="gerbang">
-  <header class="g-kepala"><b>PLN UP2D Jawa Timur</b><span>Bidang Perencanaan</span></header>
-  <svg class="g-adegan" viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
-    <defs>
       <symbol id="g-menara" viewBox="0 0 200 420">
         <path fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" d="M62 420L88 200V60L100 14L112 60V200L138 420M88 76L22 92L88 104M112 76L178 92L112 104M88 124L10 140L88 152M112 124L190 140L112 152M88 172L22 188L88 200M112 172L178 188L112 200"/>
         <path fill="none" stroke="currentColor" stroke-width="3" d="M88 60L112 104L88 152L112 200L82 252L124 308L70 362L138 420M112 60L88 104L112 152L88 200L118 252L76 308L130 362L62 420M82 252H118M76 308H124M70 362H130M88 60H112M88 200H112"/>
@@ -42,7 +38,17 @@
         <path d="M10 101h24M10 108h24M10 115h24" stroke="#a9c9d6" stroke-width="2.5"/>
       </symbol>
       <symbol id="g-rumah" viewBox="0 0 50 52"><path d="M0 24L25 2L50 24H45V52H5V24z" fill="#eef8fb"/><path d="M0 24L25 2L50 24z" fill="#ed3b34"/><rect x="11" y="30" width="11" height="11" fill="#ffd400"/><rect x="28" y="30" width="11" height="22" fill="#0a5c86"/></symbol>
-    </defs>
+      <symbol id="g-trafo" viewBox="0 0 164 160">
+        <path stroke="#c8462f" stroke-width="10" stroke-dasharray="5 2" d="M36 0v44M66 0v44M96 0v44M132 6v38"/>
+        <rect x="12" y="40" width="140" height="106" rx="4" fill="#dcebf1"/><path fill="#b6d1dc" d="M12 120H152V142a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4z"/>
+        <path stroke="#8fb4c3" stroke-width="7" d="M26 60v52M38 60v52M50 60v52M62 60v52M74 60v52M86 60v52"/>
+        <rect x="102" y="62" width="38" height="28" rx="2" fill="#ffe100"/><path d="M123 65l-9 12h7l-3 10 10-13h-7z" fill="#0a5c86"/><rect y="146" width="164" height="14" fill="#7fa3b1"/>
+      </symbol>
+      <symbol id="g-latar" viewBox="0 0 520 190"><circle cx="330" cy="104" r="100" fill="#ffe100" opacity=".18"/><circle cx="330" cy="104" r="74" fill="#ffe100"/><path fill="#1f9bcd" d="M0 190L120 150L190 164L292 92Q300 88 308 93L392 158L450 138L520 160V190z"/><path fill="#0a6a99" d="M30 190Q150 158 260 176T420 170T520 174V190z"/></symbol></svg>
+
+<div class="gerbang" id="gerbang">
+  <header class="g-kepala"><b>PLN UP2D Jawa Timur</b><span>Bidang Perencanaan</span></header>
+  <svg class="g-adegan" viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
 
     <g class="g-matahari"><circle cx="1090" cy="440" r="330" fill="#ffe100" opacity=".1"/><circle cx="1090" cy="440" r="275" fill="#ffe100" opacity=".2"/><circle cx="1090" cy="440" r="220" fill="#ffe100"/></g>
 
@@ -123,6 +129,7 @@
       <h2>Bantuan</h2>
       <a href="#panduan"><svg><use href="#i-panduan"/></svg>Cara membaca</a>
     </nav>
+    <svg class="sisi-gambar" viewBox="0 0 276 112" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#4fbde6" d="M0 112V84L60 58L104 78L160 40L222 80L276 62V112z"/><path fill="#0a6a99" d="M0 112V98Q80 80 150 94T276 92V112z"/><path d="M0 40Q90 62 178 32M0 52Q90 76 174 44M226 32Q250 38 276 36M230 44Q250 52 276 50" fill="none" stroke="#032c47" stroke-width="1.5"/><use href="#g-menara" x="176" y="10" width="49" height="102"/><use href="#g-rumah" x="24" y="78" width="33" height="34"/><use href="#g-rumah" x="64" y="78" width="33" height="34"/><use href="#g-rumah" x="104" y="78" width="33" height="34"/></svg>
     <div class="sisi-kaki">
       <span id="waktu" role="status"></span>
       <a id="tautan-sheet" hidden target="_blank" rel="noopener">Buka spreadsheet</a>
@@ -148,7 +155,14 @@
         <header class="judul">
           <h1><span data-f="ringkas.belum">—</span> dari <span data-f="ringkas.kritis">—</span> trafo kritis belum punya jadwal padam</h1>
           <p><b data-f="ringkas.ada_padam">—</b> di antaranya berada di gardu induk yang sudah punya padam lain, jadi berpeluang dikerjakan bersamaan.</p>
-        </header>
+        <svg viewBox="0 0 520 190" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><use href="#g-latar"/><path d="M0 118Q60 130 108 118Q210 120 290 44M0 134Q60 146 104 132Q210 142 286 64M372 44Q450 70 520 58M376 64Q450 92 520 80" fill="none" stroke="#032c47" stroke-width="1.6"/><use href="#g-menara" x="100" y="90" width="48" height="100"/><use href="#g-menara" x="285" y="8" width="87" height="182"/><use href="#g-trafo" x="418" y="112" width="80" height="78"/></svg></header>
+
+        <div class="meter">
+          <a class="m-kritis" href="#tindakan"><svg aria-hidden="true"><use href="#i-tindakan"/></svg><span>Kritis</span><strong data-f="ringkas.kritis">—</strong><small>di <b data-f="ringkas.gi_kritis">—</b> gardu induk, <b data-f="ringkas.terjadwal">—</b> sudah terjadwal</small></a>
+          <a class="m-waspada" href="#trafo" data-status="Waspada"><svg aria-hidden="true"><use href="#i-jam"/></svg><span>Waspada</span><strong data-f="ringkas.waspada">—</strong><small>di <b data-f="ringkas.gi_waspada">—</b> gardu induk, <b data-f="ringkas.waspada_jadwal">—</b> sudah terjadwal</small></a>
+          <a class="m-realisasi" href="#rencana"><svg aria-hidden="true"><use href="#i-selesai"/></svg><span>Realisasi HAR 2026</span><strong data-f="total_realisasi.y2026">—</strong><small>selisih dengan 2025: <b data-f="total_realisasi.selisih" data-tanda>—</b> trafo</small></a>
+          <a class="m-kebutuhan" href="#rencana"><svg aria-hidden="true"><use href="#i-rencana"/></svg><span>Kebutuhan 12 bulan</span><strong data-f="kebutuhan.total">—</strong><small>termasuk <b data-f="kebutuhan.tunggakan">—</b> yang sudah lewat siklus</small></a>
+        </div>
 
         <div class="mimic" id="mimic">
           <div class="mimic-kepala"><h2>Busbar 20 kV per basecamp</h2>
@@ -159,13 +173,6 @@
           <p class="kecil">Satu kotak mewakili satu trafo, urut dari yang terlama belum dipelihara. Tekan kotak untuk melihat rinciannya. Angka di kepala cabang adalah jumlah trafo kritis.</p>
         </div>
 
-        <div class="meter">
-          <a href="#tindakan"><span>Kritis</span><strong class="t-kritis" data-f="ringkas.kritis">—</strong><small>di <b data-f="ringkas.gi_kritis">—</b> gardu induk, <b data-f="ringkas.terjadwal">—</b> sudah terjadwal</small></a>
-          <a href="#trafo" data-status="Waspada"><span>Waspada</span><strong class="t-waspada" data-f="ringkas.waspada">—</strong><small>di <b data-f="ringkas.gi_waspada">—</b> gardu induk, <b data-f="ringkas.waspada_jadwal">—</b> sudah terjadwal</small></a>
-          <a href="#rencana"><span>Realisasi HAR 2026</span><strong data-f="total_realisasi.y2026">—</strong><small>selisih dengan 2025: <b data-f="total_realisasi.selisih" data-tanda>—</b> trafo</small></a>
-          <a href="#rencana"><span>Kebutuhan 12 bulan</span><strong data-f="kebutuhan.total">—</strong><small>termasuk <b data-f="kebutuhan.tunggakan">—</b> yang sudah lewat siklus</small></a>
-        </div>
-
         <div class="panel">
           <h2>Umur HAR dan beban trafo</h2>
           <p class="ket">Pojok kanan atas paling mendesak: lewat 24 bulan dan beban 80% arus nominal ke atas. Trafo yang diberi nama belum terjadwal.</p>
@@ -174,7 +181,7 @@
       </section>
 
       <section class="bagian" id="tindakan" hidden>
-        <header class="judul"><h1>Trafo kritis yang perlu dijadwalkan</h1><p>Sudah 24 bulan atau lebih tanpa pekerjaan trafo di jadwal padam. Padam lain di gardu induk yang sama adalah peluang, dan perlu dicek apakah mencakup kubikel trafonya.</p></header>
+        <header class="judul"><h1>Trafo kritis yang perlu dijadwalkan</h1><p>Sudah 24 bulan atau lebih tanpa pekerjaan trafo di jadwal padam. Padam lain di gardu induk yang sama adalah peluang, dan perlu dicek apakah mencakup kubikel trafonya.</p><svg viewBox="0 0 520 190" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" style="--g-lampu:#ed1c24"><use href="#g-latar"/><use href="#g-kubikel" x="222" y="66" width="42" height="124"/><use href="#g-kubikel" x="270" y="66" width="42" height="124"/><use href="#g-kubikel" x="318" y="66" width="42" height="124"/><use href="#g-kubikel" x="366" y="66" width="42" height="124"/><use href="#g-kubikel" x="414" y="66" width="42" height="124"/><use href="#g-kubikel" x="462" y="66" width="42" height="124"/></svg></header>
         <div class="panel">
           <div class="pilahan" role="group" aria-label="Saring daftar">
             <button type="button" data-chip="" aria-pressed="true">Semua <b data-f="ringkas.belum">—</b></button>
@@ -190,7 +197,7 @@
       </section>
 
       <section class="bagian" id="rencana" hidden>
-        <header class="judul"><h1>Kebutuhan HAR 12 bulan ke depan</h1><p>Butuh <b data-f="kebutuhan.total">—</b> HAR. <b data-f="kebutuhan.butuh6">—</b> di antaranya harus selesai dalam 6 bulan pertama, atau <b data-f="kebutuhan.laju6">—</b> per bulan. Laju realisasi 2026 adalah <b data-f="kebutuhan.laju">—</b> per bulan.</p></header>
+        <header class="judul"><h1>Kebutuhan HAR 12 bulan ke depan</h1><p>Butuh <b data-f="kebutuhan.total">—</b> HAR. <b data-f="kebutuhan.butuh6">—</b> di antaranya harus selesai dalam 6 bulan pertama, atau <b data-f="kebutuhan.laju6">—</b> per bulan. Laju realisasi 2026 adalah <b data-f="kebutuhan.laju">—</b> per bulan.</p><svg viewBox="0 0 520 190" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><use href="#g-latar"/><use href="#g-menara" x="150" y="104" width="41" height="86"/><use href="#g-menara" x="236" y="66" width="59" height="124"/><use href="#g-menara" x="350" y="14" width="84" height="176"/></svg></header>
         <div class="panel">
           <h2>Trafo yang jatuh tempo per bulan</h2>
           <div class="legenda"><span><i class="k-kritis"></i>Sudah lewat 24 bulan</span><span><i class="k-seri1"></i>Jatuh tempo bulan itu</span></div>
@@ -218,7 +225,7 @@
       </section>
 
       <section class="bagian" id="jadwal" hidden>
-        <header class="judul"><h1>Jadwal padam</h1><p>Semua pekerjaan di sheet InputDraft. Tekan satu tanggal pada grafik untuk menyaring daftarnya.</p></header>
+        <header class="judul"><h1>Jadwal padam</h1><p>Semua pekerjaan di sheet InputDraft. Tekan satu tanggal pada grafik untuk menyaring daftarnya.</p><svg viewBox="0 0 520 190" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" style="--g-lampu:#ffc400"><use href="#g-latar"/><use href="#g-rumah" x="180" y="140" width="48" height="50"/><use href="#g-rumah" x="236" y="140" width="48" height="50"/><use href="#g-rumah" x="292" y="140" width="48" height="50"/><use href="#g-kubikel" x="360" y="72" width="40" height="118"/><use href="#g-kubikel" x="406" y="72" width="40" height="118"/><use href="#g-kubikel" x="452" y="72" width="40" height="118"/></svg></header>
         <div class="panel">
           <h2>Pekerjaan per tanggal mulai</h2>
           <div class="legenda"><span><i class="k-seri1"></i>Pekerjaan trafo</span><span><i class="k-redup"></i>Pekerjaan lain (penghantar, IBT, diameter, dan sebagainya)</span></div>
@@ -239,7 +246,7 @@
       </section>
 
       <section class="bagian" id="trafo" hidden>
-        <header class="judul"><h1>Daftar trafo</h1><p>Urut dari yang terlama belum dipelihara. Tekan nama trafo untuk melihat rincian, jadwal, dan kopelnya.</p></header>
+        <header class="judul"><h1>Daftar trafo</h1><p>Urut dari yang terlama belum dipelihara. Tekan nama trafo untuk melihat rincian, jadwal, dan kopelnya.</p><svg viewBox="0 0 520 190" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><use href="#g-latar"/><use href="#g-trafo" x="164" y="85" width="108" height="105"/><use href="#g-trafo" x="282" y="85" width="108" height="105"/><use href="#g-trafo" x="400" y="85" width="108" height="105"/></svg></header>
         <div class="panel">
           <div class="saring">
             <input type="search" id="cari-trafo" placeholder="Saring trafo atau gardu induk" aria-label="Saring trafo atau gardu induk">
@@ -254,7 +261,7 @@
       </section>
 
       <section class="bagian" id="aset" hidden>
-        <header class="judul"><h1>Usia dan beban aset</h1><p>Kondisi kubikel, trafo, dan penyulang menurut zona.</p></header>
+        <header class="judul"><h1>Usia dan beban aset</h1><p>Kondisi kubikel, trafo, dan penyulang menurut zona.</p><svg viewBox="0 0 520 190" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><use href="#g-latar"/><use href="#g-trafo" x="168" y="82" width="110" height="108"/><use href="#g-kubikel" x="306" y="66" width="42" height="124"/><use href="#g-kubikel" x="354" y="66" width="42" height="124"/><use href="#g-kubikel" x="402" y="66" width="42" height="124"/><use href="#g-kubikel" x="450" y="66" width="42" height="124"/></svg></header>
         <div class="dua">
           <div class="panel">
             <h2>Usia kubikel per zona</h2>
@@ -271,7 +278,7 @@
       </section>
 
       <section class="bagian" id="panduan" hidden>
-        <header class="judul"><h1>Cara membaca</h1><p>Arti istilah dan asal angka di halaman ini.</p></header>
+        <header class="judul"><h1>Cara membaca</h1><p>Arti istilah dan asal angka di halaman ini.</p><svg viewBox="0 0 520 190" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><use href="#g-latar"/><use href="#g-rumah" x="150" y="140" width="48" height="50"/><use href="#g-rumah" x="206" y="140" width="48" height="50"/><use href="#g-rumah" x="262" y="140" width="48" height="50"/><use href="#g-menara" x="360" y="14" width="84" height="176"/></svg></header>
         <div class="panel panduan">
           <h2>Status trafo</h2>
           <dl>

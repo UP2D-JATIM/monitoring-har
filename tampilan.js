@@ -50,7 +50,7 @@ $('tirai').addEventListener('click', () => menu(false));
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('sisi').classList.contains('buka')) { menu(false); $('buka-menu').focus(); } });
 
 const tema = (t) => { document.documentElement.dataset.tema = t; $('tema').textContent = t === 'gelap' ? 'Mode terang' : 'Mode gelap'; };
-let temaAwal = 'gelap'; try { temaAwal = localStorage.getItem('tema') === 'terang' ? 'terang' : 'gelap'; } catch (e) { /* penyimpanan diblokir */ }
+let temaAwal = 'terang'; try { temaAwal = localStorage.getItem('tema') === 'gelap' ? 'gelap' : 'terang'; } catch (e) { /* penyimpanan diblokir */ }
 tema(temaAwal);
 $('tema').addEventListener('click', () => { const t = document.documentElement.dataset.tema === 'gelap' ? 'terang' : 'gelap'; tema(t); try { localStorage.setItem('tema', t); } catch (e) { /* penyimpanan diblokir */ } });
 
