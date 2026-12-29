@@ -9,10 +9,10 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23063043'/%3E%3Cpath d='M4 10h24M10 10v14M22 10v14' stroke='%23ffe234' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@75..100,400..700&display=swap">
-<link rel="stylesheet" href="gaya.css?v=8">
-<script src="data.js?v=8" defer></script>
-<script src="hitung.js?v=8" defer></script>
-<script src="tampilan.js?v=8" defer></script>
+<link rel="stylesheet" href="gaya.css?v=9">
+<script src="data.js?v=9" defer></script>
+<script src="hitung.js?v=9" defer></script>
+<script src="tampilan.js?v=9" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -25,6 +25,7 @@
   <symbol id="i-input" viewBox="0 0 24 24"><path class="isi" d="M4 19.800l1-4.300L15.800 4.700a1.900 1.900 0 0 1 2.700 0l.8.800a1.900 1.900 0 0 1 0 2.700L8.500 19z"/><path d="M13.800 6.700l3.500 3.500M13 20.500h7.500"/></symbol>
   <symbol id="i-jam" viewBox="0 0 24 24"><circle class="isi" cx="12" cy="12" r="8.500"/><path d="M12 7v5.200l3.400 2"/></symbol>
   <symbol id="i-selesai" viewBox="0 0 24 24"><rect class="isi" x="5" y="4.500" width="14" height="16" rx="2.200"/><path d="M9 4.500a1.500 1.500 0 0 1 1.500-1.500h3A1.500 1.500 0 0 1 15 4.500V6H9zM8.700 13.300l2.300 2.300 4.400-4.700"/></symbol>
+  <symbol id="i-keluar" viewBox="0 0 24 24"><path d="M13.500 4H6.500A2 2 0 0 0 4.500 6v12a2 2 0 0 0 2 2h7"/><path d="M10 12h10M16.300 8.200L20 12l-3.700 3.800"/></symbol>
   <symbol id="i-muat" viewBox="0 0 24 24"><path d="M19.500 12a7.500 7.500 0 1 1-2.300-5.400L19.500 9"/><path d="M19.500 4.300V9h-4.700"/></symbol>
   <symbol id="i-bulan" viewBox="0 0 24 24"><path class="isi" d="M19.800 14.300A8.200 8.200 0 1 1 9.700 4.200a6.700 6.700 0 0 0 10.100 10.100z"/></symbol>
   <symbol id="i-matahari" viewBox="0 0 24 24"><circle class="isi" cx="12" cy="12" r="4"/><path d="M12 2.800v2.200M12 19v2.200M2.800 12h2.200M19 12h2.200M5.500 5.500l1.500 1.500M17 17l1.500 1.500M18.500 5.500L17 7M7 17l-1.500 1.500"/></symbol>
@@ -162,7 +163,7 @@
       <p class="sapa" id="sapa" hidden>Selamat datang, <strong id="siapa"></strong></p>
       <button class="tombol ikon" type="button" id="muat" aria-label="Muat ulang" title="Muat ulang"><svg width="22" height="22" aria-hidden="true"><use href="#i-muat"/></svg></button>
       <button class="tombol ikon" type="button" id="tema" aria-label="Mode terang" title="Mode terang"><svg width="22" height="22" aria-hidden="true"><use href="#i-matahari"/></svg></button>
-      <button class="tombol" type="button" id="keluar">Keluar</button>
+      <button class="tombol ikon" type="button" id="keluar" aria-label="Keluar" title="Keluar"><svg width="22" height="22" aria-hidden="true"><use href="#i-keluar"/></svg></button>
     </header>
     <p class="galat" id="galat" role="alert" hidden></p>
 
@@ -297,7 +298,7 @@
         <header class="judul"><h1 id="input-judul">Input data</h1><p id="input-info"></p><svg width="400" height="146" viewBox="0 0 520 190" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><use class="g-surya" href="#g-surya"/><g class="g-awan"><use href="#g-awan" x="40" y="14" width="96" height="54"/><use href="#g-awan" x="150" y="56" width="64" height="36"/></g><use href="#g-bukit"/><g class="g-kawat"><path d="M401 66V36H248V58M449 66V36H401M497 66V36H449"/></g><rect x="170" y="58" width="156" height="116" rx="5" fill="#fff"/><path fill="#ffe100" d="M170 80V63a5 5 0 0 1 5-5H321a5 5 0 0 1 5 5V80z"/><path stroke="#b6d1dc" stroke-width="2" d="M170 103H326M170 127H326M170 151H326M222 80V174M274 80V174"/><path fill="#7fa3b1" d="M236 174h24v10h16v6h-56v-6h16z"/><g class="g-isian" fill="#0085bd"><rect x="177" y="87" width="38" height="9"/><rect x="229" y="87" width="38" height="9"/><rect x="281" y="87" width="38" height="9"/><rect x="177" y="111" width="38" height="9"/><rect x="229" y="111" width="38" height="9"/><rect x="281" y="111" width="38" height="9"/><rect x="177" y="135" width="38" height="9"/><rect x="229" y="135" width="38" height="9"/></g><use href="#g-kubikel" x="380" y="66" width="42" height="124"/><use href="#g-kubikel" x="428" y="66" width="42" height="124"/><use href="#g-kubikel" x="476" y="66" width="42" height="124"/><g class="g-arus"><path d="M497 66V36H248V58"/></g><g class="g-kabel"><path d="M560 202H-2600"/></g><g class="g-pulsa"><path d="M560 202H-2600"/></g></svg></header>
         <p class="galat" id="input-kabar" role="status" hidden></p>
         <div class="bingkai" id="bingkai"><p id="input-tunggu">Membuka halaman input&#8230;</p></div>
-        <p class="ket">Isian tersimpan langsung ke spreadsheet memakai akun Google yang sedang masuk di peramban ini. <a id="input-luar" target="_blank" rel="noopener">Buka di tab baru</a></p>
+        <p class="ket">Isian tersimpan langsung ke spreadsheet memakai akun Google yang sedang masuk di peramban ini.</p>
       </section>
 
       <section class="bagian" id="panduan" hidden>

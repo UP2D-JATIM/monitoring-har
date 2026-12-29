@@ -70,7 +70,7 @@ const bukaInput = (nama) => {
   $('input-tunggu').hidden = false; $('input-tunggu').textContent = 'Membuka halaman input' + String.fromCharCode(8230);
   bingkai = el('iframe'); bingkai.title = 'Input data HAR'; bingkai.src = ALAMAT_INPUT + '?web=1';
   $('bingkai').prepend(bingkai);
-  batasTunggu = setTimeout(() => { $('input-tunggu').textContent = 'Halaman input belum terbuka.\nPastikan peramban ini sudah masuk ke akun Google yang punya izin, lalu muat ulang halaman ini.\nBisa juga lewat tautan Buka di tab baru di bawah.'; }, 20000);
+  batasTunggu = setTimeout(() => { $('input-tunggu').textContent = 'Halaman input belum terbuka.\nPastikan peramban ini sudah masuk ke akun Google yang punya izin, lalu muat ulang halaman ini.'; const a = el('a'); a.href = ALAMAT_INPUT; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Buka halaman input di tab baru'; $('input-tunggu').append(a); }, 20000);
 };
 /* Pesan hanya diterima dari jendela di dalam bingkai input. */
 const dariBingkai = (w) => { for (let i = 0; i < 5 && bingkai; i++) { if (w === bingkai.contentWindow) return true; if (w === w.parent) return false; w = w.parent; } return false; };
@@ -83,7 +83,6 @@ addEventListener('message', (e) => {
   }
 });
 $('buka-input').addEventListener('click', () => { const b = $('sub-input').hidden; subInput(b); if (b) $('sub-input').scrollIntoView({block: 'nearest'}); });
-$('input-luar').href = ALAMAT_INPUT;
 $('keluar').addEventListener('click', tutupInput);
 dash.onData(() => { if (location.hash.startsWith('#input-') && !bingkai) tampil(); });
 
