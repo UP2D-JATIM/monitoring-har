@@ -34,6 +34,9 @@ button,input,select{font:inherit;color:inherit}
 .unit{color:var(--redup)}
 .utama-tombol{background:var(--kuning);border-color:var(--kuning);color:#06303f;font-weight:600;font-size:17px;padding:12px 24px}
 .utama-tombol:hover{background:#fff0 linear-gradient(#ffec7a,#ffec7a)}
+.masuk{display:grid;grid-template-columns:minmax(0,340px) auto;gap:6px 10px;width:100%;justify-content:start}
+.masuk label{grid-column:1/-1}
+.masuk input{background:var(--panel);border:1px solid var(--abu);border-radius:4px;padding:11px 14px;font-size:17px;min-width:0}
 .gerbang-bus{display:flex;justify-content:space-around;border-top:6px solid var(--kuning);margin-right:calc(-1*clamp(20px,8vw,120px));box-shadow:0 -6px 24px -8px rgba(255,226,52,.5)}
 .gerbang-bus i{width:3px;height:90px;background:var(--seri1);position:relative}
 .gerbang-bus i::after{content:"";position:absolute;left:-10px;bottom:-22px;width:23px;height:23px;border:3px solid var(--seri1)}
@@ -203,6 +206,7 @@ th button:hover,th[aria-sort] button{color:var(--teks);text-decoration:underline
   #buka-menu{display:block}
 }
 @media (max-width:760px){
+  .masuk{grid-template-columns:minmax(0,1fr)}
   .atas{flex-wrap:wrap}
   .cari{order:9;flex-basis:100%;max-width:none}
   #buka-menu{margin-right:auto}

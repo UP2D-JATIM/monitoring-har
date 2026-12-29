@@ -6,7 +6,7 @@ const BL = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt'
 const tgl = (s) => { if (!s) return ''; const d = new Date(s + 'T00:00:00Z'); return HR[d.getUTCDay()] + ', ' + d.getUTCDate() + ' ' + BL[d.getUTCMonth()] + ' ' + d.getUTCFullYear(); };
 const bln = (s) => BL[Number(s.slice(5)) - 1] + ' ' + s.slice(0, 4);
 const rapat = (s) => s.toUpperCase().replace(/\s+/g, '');
-const pesan = (s) => s === 'error' ? 'Data tidak bisa dimuat dari Google Sheets.' : 'Memuat data…';
+const pesan = (s) => s === 'error' ? 'Bagian data ini tidak bisa dibaca.' : 'Memuat data…';
 const siap = (box, id) => { const s = dash.data(id); if (s.status === 'ok') return s.data; box.replaceChildren(el('div', 'pesan', pesan(s.status))); return null; };
 const barisPesan = (tb, n, t) => { const tr = el('tr'), td = el('td', 'pesan', t); td.colSpan = n; tr.append(td); tb.replaceChildren(tr); return null; };
 const isi = (tb, id, n) => { const s = dash.data(id); return s.status === 'ok' ? s.data : barisPesan(tb, n, pesan(s.status)); };
