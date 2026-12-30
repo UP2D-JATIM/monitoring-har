@@ -101,6 +101,8 @@ button,input,select{font:inherit;color:inherit}
 @media (max-height:740px){.sisi-gambar{display:none}.sisi-kaki{margin-top:auto;padding:8px 20px 10px}.sisi nav{padding-bottom:8px}.sisi h2{padding:7px 0 2px 56px}.sisi nav a{padding-top:2px;padding-bottom:2px}}
 .utama{padding:0 var(--pad) 60px;display:grid;grid-template-columns:minmax(0,1fr);gap:22px;align-content:start;min-width:0}
 .atas{box-sizing:border-box;min-height:var(--kepala);display:flex;gap:8px;align-items:center;position:sticky;top:0;z-index:20;margin:0 calc(-1*var(--pad));padding:8px var(--pad);background:#fff;color:#00517d;border-bottom:5px solid #ffe100}
+/* di samping sidebar, bilah atas selebar isi di bawahnya */
+@media (min-width:1001px){.atas{margin:0;padding:8px 20px}}
 .atas .tombol{border-color:#9cc6da;font-weight:500}
 .atas .tombol:hover{background:#e1f0f7}
 .atas .ikon{flex:none;display:grid;place-items:center;width:38px;height:38px;padding:0}
