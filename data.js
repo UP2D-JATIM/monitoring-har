@@ -110,7 +110,7 @@
       if (pertama) {
         terakhir = Date.now();
         /* setiap kali masuk, mulai dari Ringkasan */
-        history.replaceState(null, '', '#ringkasan'); dispatchEvent(new Event('hashchange'));
+        dispatchEvent(new Event('masuk-awal'));
         sambut(lengkap);
       }
       $('tautan-sheet').hidden = !/^https:\/\/docs\.google\.com\//.test(r.sheet || ''); if (r.sheet) $('tautan-sheet').href = r.sheet;

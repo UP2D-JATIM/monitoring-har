@@ -36,8 +36,11 @@ addEventListener('scroll', () => { tip.hidden = true; }, true);
 /* ---------- menu ---------- */
 const BAGIAN = [...document.querySelectorAll('.bagian')].map((s) => s.id);
 const menu = (buka) => { $('sisi').classList.toggle('buka', buka); $('tirai').hidden = !buka; $('buka-menu').setAttribute('aria-expanded', String(buka)); };
+/* Halaman yang terbuka dicatat di riwayat peramban, bukan di alamat, supaya alamat web tetap pendek. Tombol Kembali tetap jalan. */
+let rute = '';
+const keRute = (id, ganti) => { rute = id; history[ganti ? 'replaceState' : 'pushState']({rute: id}, '', location.pathname); tampil(); };
 const tampil = () => {
-  const rute = location.hash.slice(1), isian = rute.startsWith('input-') && Object.hasOwn(MASUKAN, rute.slice(6)) ? rute.slice(6) : '';
+  const isian = rute.startsWith('input-') && Object.hasOwn(MASUKAN, rute.slice(6)) ? rute.slice(6) : '';
   const id = isian ? 'input' : BAGIAN.includes(rute) && rute !== 'input' ? rute : BAGIAN[0], hal = isian ? rute : id;
   tip.hidden = true;
   document.querySelectorAll('.bagian').forEach((s) => { s.hidden = s.id !== id; });
@@ -85,16 +88,24 @@ addEventListener('message', (e) => {
   if (e.data.har === 'aktif') dash.aktif();
   if (e.data.har === 'siap') { lawan = {jendela: e.source, asal: e.origin}; clearTimeout(batasTunggu); lamaTunggu = false; $('input-tunggu').hidden = true; kirimInput(); }
   if (e.data.har === 'tertahan' && Object.hasOwn(MASUKAN, e.data.tab) && e.data.tab !== isianKini) {
-    history.replaceState(null, '', '#input-' + e.data.tab); tampil();
+    keRute('input-' + e.data.tab, true);
     $('input-kabar').textContent = 'Simpan atau batalkan dulu isian yang sedang terbuka, lalu pindah menu.'; $('input-kabar').hidden = false;
   }
 });
 $('buka-input').addEventListener('click', () => { const b = $('sub-input').hidden; subInput(b); if (b) $('sub-input').scrollIntoView({block: 'nearest'}); });
 $('keluar').addEventListener('click', tutupInput);
-dash.onData(() => { if (bingkai) return; if (location.hash.startsWith('#input-')) tampil(); else siapkanInput(); });
+dash.onData(() => { if (bingkai) return; if (rute.startsWith('input-')) tampil(); else siapkanInput(); });
 
-const buka = (id) => { if (location.hash === '#' + id) tampil(); else location.hash = id; };
-addEventListener('hashchange', tampil);
+const buka = (id) => { if (rute === id) tampil(); else keRute(id); };
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault(); buka(a.hash.slice(1));
+});
+addEventListener('popstate', (e) => { if (location.hash) return; rute = e.state && e.state.rute || ''; tampil(); });
+/* tautan lama yang masih memakai # tetap dikenali, lalu alamatnya dirapikan */
+addEventListener('hashchange', () => { if (location.hash) keRute(location.hash.slice(1), true); });
+addEventListener('masuk-awal', () => keRute('ringkasan', true));
+if (location.hash) history.replaceState(null, '', location.pathname);
 $('buka-menu').addEventListener('click', () => { menu(true); document.querySelector('.sisi nav a').focus(); });
 $('tirai').addEventListener('click', () => menu(false));
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('sisi').classList.contains('buka')) { menu(false); $('buka-menu').focus(); } });
