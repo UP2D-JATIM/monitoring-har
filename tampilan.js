@@ -58,26 +58,32 @@ const MASUKAN = {
   aset: ['Master aset', 'Data kubikel 20 kV per gardu induk. Pilih satu kubikel untuk melihat semua datanya.'],
   beban: ['Beban trafo', 'Beban tertinggi trafo dan penyulang. Persen I nom: kuning mulai 60%, merah mulai 80%.']
 };
-let bingkai = null, lawan = null, isianKini = '', batasTunggu;
+let bingkai = null, lawan = null, isianKini = '', batasTunggu, lamaTunggu = false;
 const subInput = (buka) => { $('sub-input').hidden = !buka; $('buka-input').setAttribute('aria-expanded', String(buka)); };
-const kirimInput = () => { if (lawan) lawan.jendela.postMessage({har: 'tampil', tab: isianKini, tema: document.documentElement.dataset.tema}, lawan.asal); };
-const tutupInput = () => { clearTimeout(batasTunggu); if (bingkai) bingkai.remove(); bingkai = lawan = null; };
+/* Tanpa submenu terbuka, halaman input hanya diminta menyiapkan datanya. */
+const kirimInput = () => { if (lawan) lawan.jendela.postMessage({har: isianKini ? 'tampil' : 'siapkan', tab: isianKini, tema: document.documentElement.dataset.tema}, lawan.asal); };
+const tutupInput = () => { clearTimeout(batasTunggu); if (bingkai) bingkai.remove(); bingkai = lawan = null; isianKini = ''; lamaTunggu = false; };
 const bukaInput = (nama) => {
   isianKini = nama; $('input-kabar').hidden = true;
   $('input-judul').textContent = MASUKAN[nama][0]; $('input-info').textContent = MASUKAN[nama][1];
   if ($('aplikasi').hidden) return;
-  if (bingkai) return kirimInput();
+  /* percobaan di belakang layar yang gagal diulang saat submenu diklik */
+  if (bingkai && !lawan && lamaTunggu) { tutupInput(); isianKini = nama; }
+  if (bingkai) kirimInput(); else siapkanInput();
+};
+/* Dijalankan sejak login supaya submenu langsung tampil saat diklik. */
+const siapkanInput = () => {
   $('input-tunggu').hidden = false; $('input-tunggu').textContent = 'Membuka halaman input' + String.fromCharCode(8230);
   bingkai = el('iframe'); bingkai.title = 'Input data HAR'; bingkai.src = ALAMAT_INPUT + '?web=1';
   $('bingkai').prepend(bingkai);
-  batasTunggu = setTimeout(() => { $('input-tunggu').textContent = 'Halaman input belum terbuka.\nPastikan peramban ini sudah masuk ke akun Google yang punya izin, lalu muat ulang halaman ini.'; const a = el('a'); a.href = ALAMAT_INPUT; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Buka halaman input di tab baru'; $('input-tunggu').append(a); }, 20000);
+  batasTunggu = setTimeout(() => { lamaTunggu = true; $('input-tunggu').textContent = 'Halaman input belum terbuka.\nPastikan peramban ini sudah masuk ke akun Google yang punya izin, lalu muat ulang halaman ini.'; const a = el('a'); a.href = ALAMAT_INPUT; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Buka halaman input di tab baru'; $('input-tunggu').append(a); }, 20000);
 };
 /* Pesan hanya diterima dari jendela di dalam bingkai input. */
 const dariBingkai = (w) => { for (let i = 0; i < 5 && bingkai; i++) { if (w === bingkai.contentWindow) return true; if (w === w.parent) return false; w = w.parent; } return false; };
 addEventListener('message', (e) => {
   if (!e.data || !ASAL_INPUT.test(e.origin) || !dariBingkai(e.source)) return;
   if (e.data.har === 'aktif') dash.aktif();
-  if (e.data.har === 'siap') { lawan = {jendela: e.source, asal: e.origin}; clearTimeout(batasTunggu); $('input-tunggu').hidden = true; kirimInput(); }
+  if (e.data.har === 'siap') { lawan = {jendela: e.source, asal: e.origin}; clearTimeout(batasTunggu); lamaTunggu = false; $('input-tunggu').hidden = true; kirimInput(); }
   if (e.data.har === 'tertahan' && Object.hasOwn(MASUKAN, e.data.tab) && e.data.tab !== isianKini) {
     history.replaceState(null, '', '#input-' + e.data.tab); tampil();
     $('input-kabar').textContent = 'Simpan atau batalkan dulu isian yang sedang terbuka, lalu pindah menu.'; $('input-kabar').hidden = false;
@@ -85,7 +91,7 @@ addEventListener('message', (e) => {
 });
 $('buka-input').addEventListener('click', () => { const b = $('sub-input').hidden; subInput(b); if (b) $('sub-input').scrollIntoView({block: 'nearest'}); });
 $('keluar').addEventListener('click', tutupInput);
-dash.onData(() => { if (location.hash.startsWith('#input-') && !bingkai) tampil(); });
+dash.onData(() => { if (bingkai) return; if (location.hash.startsWith('#input-')) tampil(); else siapkanInput(); });
 
 const buka = (id) => { if (location.hash === '#' + id) tampil(); else location.hash = id; };
 addEventListener('hashchange', tampil);
