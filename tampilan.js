@@ -59,6 +59,7 @@ const MASUKAN = {
   rob: ['ROB', 'Rencana Operasi Bulanan. Pilih tahun dan bulannya; yang tampil pertama adalah bulan terbaru di tahun berjalan.'],
   rom: ['ROM', 'Rencana Operasi Mingguan, Jumat sampai Kamis. Pilih minggu, atau isi tanggal awal dan akhir.'],
   roh: ['ROH', 'Rencana Operasi Harian. Tabel A dan B tersusun sendiri dari ROM, monitoring padam, dan jadwal KP. Tabel C diunggah dari Excel.'],
+  jurnal: ['Realisasi ROH', 'Jadwal trafo di ROH dicocokkan dengan jurnal pelepasan PMT. Jam mulai dan selesai diambil dari PMT incoming.'],
   kopel: ['Kopel', 'Kemampuan manuver kopel antartrafo. Persen beban: kuning mulai 80%, merah mulai 100%.'],
   aset: ['Master aset', 'Data kubikel 20 kV per gardu induk. Pilih satu kubikel untuk melihat semua datanya.'],
   beban: ['Beban trafo', 'Beban tertinggi trafo dan penyulang. Persen I nom: kuning mulai 60%, merah mulai 80%.']
