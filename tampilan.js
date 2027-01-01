@@ -57,6 +57,7 @@ const MASUKAN = {
   rencana: ['Perencanaan', 'Ubah keterangan, siklus, UPT, dan riwayat HAR 2021 sampai 2024. HAR 2025 ke atas diisi lewat menu Realisasi HAR.'],
   rot: ['ROT', 'Rencana Operasi Tahunan: jadwal padam setahun, diambil dari sheet Gabungan.'],
   rob: ['ROB', 'Rencana Operasi Bulanan. Pilih tahun dan bulannya; yang tampil pertama adalah bulan terbaru di tahun berjalan.'],
+  rom: ['ROM', 'Rencana Operasi Mingguan, Jumat sampai Kamis. Pilih minggu, atau isi tanggal awal dan akhir.'],
   kopel: ['Kopel', 'Kemampuan manuver kopel antartrafo. Persen beban: kuning mulai 80%, merah mulai 100%.'],
   aset: ['Master aset', 'Data kubikel 20 kV per gardu induk. Pilih satu kubikel untuk melihat semua datanya.'],
   beban: ['Beban trafo', 'Beban tertinggi trafo dan penyulang. Persen I nom: kuning mulai 60%, merah mulai 80%.']
