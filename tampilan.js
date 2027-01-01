@@ -45,8 +45,8 @@ const tampil = () => {
   tip.hidden = true;
   document.querySelectorAll('.bagian').forEach((s) => { s.hidden = s.id !== id; });
   document.querySelectorAll('.sisi nav a').forEach((a) => a.hash === '#' + hal ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  if (isian) { subInput(true); bukaInput(isian); }
-  menu(false); scrollTo(0, 0); dash.gambarSemua();
+  if (isian) { if ($('sub-input').querySelector('a[href="#' + hal + '"]')) subInput(true); bukaInput(isian); }
+  menu(false); scrollTo(0, 0); dash.gambarSemua(); segarkanHari();
 };
 
 /* ---------- input data: halaman Google Apps Script di dalam bingkai ---------- */
@@ -60,6 +60,8 @@ const MASUKAN = {
   rom: ['ROM', 'Rencana Operasi Mingguan, Jumat sampai Kamis. Pilih minggu, atau isi tanggal awal dan akhir.'],
   roh: ['ROH', 'Rencana Operasi Harian. Tabel A dan B tersusun sendiri dari ROM, monitoring padam, dan jadwal KP. Tabel C diunggah dari Excel.'],
   jurnal: ['Realisasi ROH', 'Jadwal trafo di ROH dicocokkan dengan jurnal pelepasan PMT. Jam mulai dan selesai diambil dari PMT incoming.'],
+  rekap: ['Rekap pekerjaan', 'Semua pekerjaan trafo yang sudah selesai masuk ke sini otomatis. Tekan gardu induknya untuk melihat rincian dan mengisi kendala.'],
+  evaluasi: ['Evaluasi pekerjaan', 'Ketepatan waktu, pekerjaan batal, pembebanan, musim, dan kendala.'],
   kopel: ['Kopel', 'Kemampuan manuver kopel antartrafo. Persen beban: kuning mulai 80%, merah mulai 100%.'],
   aset: ['Master aset', 'Data kubikel 20 kV per gardu induk. Pilih satu kubikel untuk melihat semua datanya.'],
   beban: ['Beban trafo', 'Beban tertinggi trafo dan penyulang. Persen I nom: kuning mulai 60%, merah mulai 80%.']
@@ -68,7 +70,7 @@ let bingkai = null, lawan = null, isianKini = '', batasTunggu, lamaTunggu = fals
 const subInput = (buka) => { $('sub-input').hidden = !buka; $('buka-input').setAttribute('aria-expanded', String(buka)); };
 /* Tanpa submenu terbuka, halaman input hanya diminta menyiapkan datanya. */
 const kirimInput = () => { if (lawan) lawan.jendela.postMessage({har: isianKini ? 'tampil' : 'siapkan', tab: isianKini, tema: document.documentElement.dataset.tema}, lawan.asal); };
-const tutupInput = () => { clearTimeout(batasTunggu); if (bingkai) bingkai.remove(); bingkai = lawan = null; isianKini = ''; lamaTunggu = false; };
+const tutupInput = () => { clearTimeout(batasTunggu); if (bingkai) bingkai.remove(); bingkai = lawan = null; isianKini = ''; lamaTunggu = false; kosongkanHari(); };
 const bukaInput = (nama) => {
   isianKini = nama; $('input-kabar').hidden = true;
   $('input-judul').textContent = MASUKAN[nama][0]; $('input-info').textContent = MASUKAN[nama][1];
@@ -82,14 +84,15 @@ const siapkanInput = () => {
   $('input-tunggu').hidden = false; $('input-tunggu').textContent = 'Membuka halaman input' + String.fromCharCode(8230);
   bingkai = el('iframe'); bingkai.title = 'Input data HAR'; bingkai.src = ALAMAT_INPUT + '?web=1';
   $('bingkai').prepend(bingkai);
-  batasTunggu = setTimeout(() => { lamaTunggu = true; $('input-tunggu').textContent = 'Halaman input belum terbuka.\nPastikan peramban ini sudah masuk ke akun Google yang punya izin, lalu muat ulang halaman ini.'; const a = el('a'); a.href = ALAMAT_INPUT; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Buka halaman input di tab baru'; $('input-tunggu').append(a); }, 20000);
+  batasTunggu = setTimeout(() => { lamaTunggu = true; hari.galat = 'Status hari ini dibaca lewat akun Google. Pastikan peramban ini sudah masuk ke akun yang punya izin, lalu muat ulang halaman ini.'; dash.draw('hari-ini'); $('input-tunggu').textContent = 'Halaman input belum terbuka.\nPastikan peramban ini sudah masuk ke akun Google yang punya izin, lalu muat ulang halaman ini.'; const a = el('a'); a.href = ALAMAT_INPUT; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Buka halaman input di tab baru'; $('input-tunggu').append(a); }, 20000);
 };
 /* Pesan hanya diterima dari jendela di dalam bingkai input. */
 const dariBingkai = (w) => { for (let i = 0; i < 5 && bingkai; i++) { if (w === bingkai.contentWindow) return true; if (w === w.parent) return false; w = w.parent; } return false; };
 addEventListener('message', (e) => {
   if (!e.data || !ASAL_INPUT.test(e.origin) || !dariBingkai(e.source)) return;
   if (e.data.har === 'aktif') dash.aktif();
-  if (e.data.har === 'siap') { lawan = {jendela: e.source, asal: e.origin}; clearTimeout(batasTunggu); lamaTunggu = false; $('input-tunggu').hidden = true; kirimInput(); }
+  if (e.data.har === 'siap') { lawan = {jendela: e.source, asal: e.origin}; clearTimeout(batasTunggu); lamaTunggu = false; $('input-tunggu').hidden = true; mintaHari(); kirimInput(); }
+  if (e.data.har === 'hari') terimaHari(e.data);
   if (e.data.har === 'tertahan' && Object.hasOwn(MASUKAN, e.data.tab) && e.data.tab !== isianKini) {
     keRute('input-' + e.data.tab, true);
     $('input-kabar').textContent = 'Simpan atau batalkan dulu isian yang sedang terbuka, lalu pindah menu.'; $('input-kabar').hidden = false;
@@ -99,6 +102,59 @@ $('buka-input').addEventListener('click', () => { const b = $('sub-input').hidde
 $('keluar').addEventListener('click', tutupInput);
 dash.onData(() => { if (bingkai) return; if (rute.startsWith('input-')) tampil(); else siapkanInput(); });
 
+/* ---------- pekerjaan hari ini: dikirim halaman input, yang membacanya dari jurnal dan ROH ---------- */
+const hari = {isi: null, galat: '', umur: 0, geser: 0, minta: 0}, SEGAR_HARI = 180000;
+/* Angka tanggal spreadsheet, waktu Jawa Timur. */
+const jamWib = () => Date.now() / 864e5 + 25569 + 7 / 24;
+const saatHari = () => jamWib() + hari.geser;
+const lamaWaktu = (v) => { const m = Math.max(0, Math.round(v * 1440)), j = Math.floor(m / 60); return [j ? j + ' jam' : '', m % 60 || !j ? m % 60 + ' menit' : ''].filter(Boolean).join(' '); };
+const jamHari = (v) => { const m = Math.round(v * 1440), d = Math.floor(m / 1440), t = new Date((d - 25569) * 864e5), j = String(Math.floor(m % 1440 / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); return d === hari.isi.tanggal ? j : t.getUTCDate() + ' ' + BL[t.getUTCMonth()] + ' ' + j; };
+const mintaHari = (segar) => { if (!lawan) return; hari.minta = Date.now(); $('hari-muat').disabled = true; lawan.jendela.postMessage({har: 'hari', segar: !!segar}, lawan.asal); };
+const segarkanHari = () => { if (lawan && !$('aplikasi').hidden && !$('ringkasan').hidden && !document.hidden && Date.now() - hari.minta > SEGAR_HARI) mintaHari(); };
+const kosongkanHari = () => { Object.assign(hari, {isi: null, galat: '', umur: 0, geser: 0, minta: 0}); $('hari-jam').textContent = ''; $('hari-muat').disabled = false; dash.draw('hari-ini'); };
+const terimaHari = (p) => {
+  $('hari-muat').disabled = false; hari.galat = p.galat || '';
+  if (p.isi) { hari.isi = p.isi; hari.umur = Date.now(); hari.geser = p.isi.saat - jamWib(); if (Math.abs(hari.geser) < 5 / 1440) hari.geser = 0; }
+  dash.draw('hari-ini');
+};
+$('hari-muat').addEventListener('click', () => { if (lawan) mintaHari(true); });
+setInterval(() => { segarkanHari(); if (hari.isi) dash.draw('hari-ini'); }, 30000);
+document.addEventListener('visibilitychange', () => segarkanHari());
+const WARNA_HARI = {'On progres': 'k-waspada', Normal: 'k-baik', 'Belum mulai': 'k-tanpa'};
+dash.draw('hari-ini', (box) => {
+  const h = hari.isi; $('hari-jam').textContent = h ? 'Dibaca ' + new Intl.DateTimeFormat('id-ID', {hour: '2-digit', minute: '2-digit'}).format(hari.umur) : '';
+  const galat = hari.galat ? [el('p', 'pesan', hari.galat + (h ? ' Yang tampil masih bacaan sebelumnya.' : ''))] : [];
+  if (!h) { box.replaceChildren(...(galat.length ? galat : [el('p', 'pesan', 'Memuat pekerjaan hari ini' + String.fromCharCode(8230))])); return; }
+  const kini = saatHari(), lewat = (r) => r.status === 'On progres' && r.batas && kini > r.batas, n = (s) => h.baris.filter((r) => !r.lanjut && r.status === s).length;
+  const tulis = new Date((h.tanggal - 25569) * 864e5), tanggal = tgl(tulis.toISOString().slice(0, 10));
+  if (!h.baris.length) { box.replaceChildren(...galat, el('p', 'pesan', (h.rom ? 'Tidak ada pekerjaan trafo di ROH untuk ' : 'ROM untuk minggu ini belum ada di spreadsheet, dan jurnal belum mencatat trafo yang dilepas pada ') + tanggal + '.')); return; }
+  const baris = (r) => {
+    const nama = el('td'), status = el('td', 'nw'), st = el('span', 'label'), sisa = el('span', 'sisa-hari'), t = lewat(r);
+    nama.append(el('strong', '', r.gi), ', ' + r.alat, el('small', 'kerja-hari', r.kerja)); nama.title = r.kerja;
+    st.append(el('span', 'titik ' + (WARNA_HARI[r.status] || 'k-kritis')), r.status); status.append(st);
+    const akhir = r.normal || kini, durasi = !r.lepas || r.status === 'Jam perlu diperiksa' ? '–' : lamaWaktu(r.lama || akhir - r.lepas);
+    let hasil = '', telat = false;
+    if (r.status === 'On progres') { if (r.batas) { telat = t; hasil = t ? 'Lewat ' + lamaWaktu(kini - r.batas) : 'Sisa ' + lamaWaktu(r.batas - kini); } }
+    else if (r.status === 'Normal') { if (r.batas) { const m = Math.round((r.normal - r.batas) * 1440); telat = m > 0; hasil = m > 0 ? 'Terlambat ' + lamaWaktu(m / 1440) : m < 0 ? 'Lebih cepat ' + lamaWaktu(-m / 1440) : 'Tepat waktu'; } }
+    else if (r.status === 'Belum mulai' && r.dari && kini > r.dari) hasil = 'Mundur ' + lamaWaktu(kini - r.dari);
+    else if (r.status === 'Belum mulai' && r.dari) hasil = 'Rencana mulai ' + jamHari(r.dari);
+    if (!r.roh) hasil = 'Tidak ada di ROH';
+    sisa.textContent = hasil; if (telat) sisa.classList.add('telat-hari'); if (hasil) status.append(sisa);
+    return tr(nama, status, td(durasi, 'nw'), td(r.lepas ? jamHari(r.lepas) : '–', 'nw'), td(r.batas ? jamHari(r.batas) : '–', 'nw'), td(r.normal ? jamHari(r.normal) : '–', 'nw'));
+  };
+  const nilai = (r) => lewat(r) ? 0 : ['On progres', 'Jam perlu diperiksa', 'Belum tercatat', 'Belum mulai', 'Normal'].indexOf(r.status) + 1;
+  const tabel = (a) => { const g = el('div', 'gulir'), t = el('table', 'tbl-hari'), kepala = el('tr'), b = el('tbody'); ['Pekerjaan', 'Status', 'Durasi', 'Mulai', 'Batas selesai', 'Normal'].forEach((x) => kepala.append(el('th', '', x))); const hd = el('thead'); hd.append(kepala); b.append(...[...a].sort((x, y) => nilai(x) - nilai(y) || x.dari - y.dari).map(baris)); t.append(hd, b); g.append(t); return g; };
+  const ini = h.baris.filter((r) => !r.lanjut), lanjut = h.baris.filter((r) => r.lanjut), telat = ini.filter(lewat).length, isi = [...galat];
+  if (ini.length) {
+    const k = el('p', 'hari-jumlah');
+    k.append(...['On progres', 'Normal', 'Belum mulai'].map((s) => { const x = el('span'); x.append(el('b', '', n(s)), ' ' + s.toLowerCase()); return x; }));
+    if (telat) { const x = el('span', 'telat-hari'); x.append(el('b', '', telat), ' lewat batas'); k.append(x); }
+    isi.push(k, tabel(ini));
+  } else isi.push(el('p', 'pesan', (h.rom ? 'Tidak ada pekerjaan trafo di ROH untuk ' : 'ROM untuk minggu ini belum ada di spreadsheet. Jurnal juga belum mencatat trafo yang dilepas pada ') + tanggal + '.'));
+  if (lanjut.length) isi.push(el('h3', '', 'Belum ditutup dari hari sebelumnya'), el('p', 'ket', 'Batas selesainya sudah lewat, tetapi jam normal di jurnal masih kosong. Kalau pekerjaannya sudah selesai, lengkapi jurnalnya.'), tabel(lanjut));
+  const gulir = [...box.querySelectorAll('.gulir')].map((g) => [g.scrollLeft, g.scrollTop]);
+  box.replaceChildren(...isi); box.querySelectorAll('.gulir').forEach((g, i) => { if (gulir[i]) [g.scrollLeft, g.scrollTop] = gulir[i]; });
+});
 const buka = (id) => { if (rute === id) tampil(); else keRute(id); };
 document.addEventListener('click', (e) => {
   const a = e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey) return;

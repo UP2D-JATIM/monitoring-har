@@ -9,10 +9,10 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23063043'/%3E%3Cpath d='M4 10h24M10 10v14M22 10v14' stroke='%23ffe234' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@75..100,400..700&display=swap">
-<link rel="stylesheet" href="gaya.css?v=19">
-<script src="data.js?v=19" defer></script>
-<script src="hitung.js?v=19" defer></script>
-<script src="tampilan.js?v=19" defer></script>
+<link rel="stylesheet" href="gaya.css?v=20">
+<script src="data.js?v=20" defer></script>
+<script src="hitung.js?v=20" defer></script>
+<script src="tampilan.js?v=20" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -25,7 +25,7 @@
   <symbol id="i-input" viewBox="0 0 24 24"><path class="isi" d="M4 19.800l1-4.300L15.800 4.700a1.900 1.900 0 0 1 2.700 0l.8.800a1.900 1.900 0 0 1 0 2.700L8.500 19z"/><path d="M13.800 6.700l3.500 3.500M13 20.500h7.500"/></symbol>
   <symbol id="i-jam" viewBox="0 0 24 24"><circle class="isi" cx="12" cy="12" r="8.500"/><path d="M12 7v5.200l3.400 2"/></symbol>
   <symbol id="i-selesai" viewBox="0 0 24 24"><rect class="isi" x="5" y="4.500" width="14" height="16" rx="2.200"/><path d="M9 4.500a1.500 1.500 0 0 1 1.500-1.500h3A1.500 1.500 0 0 1 15 4.500V6H9zM8.700 13.300l2.300 2.300 4.400-4.700"/></symbol>
-  <symbol id="i-keluar" viewBox="0 0 24 24"><path d="M13.500 4H6.500A2 2 0 0 0 4.500 6v12a2 2 0 0 0 2 2h7"/><path d="M10 12h10M16.300 8.200L20 12l-3.700 3.800"/></symbol>
+  <symbol id="i-evaluasi" viewBox="0 0 24 24"><path d="M12 3.500v17M7 20.500h10M4.500 7.500L12 5.500l7.500 2"/><path class="isi" d="M1.800 14l2.700-6.500L7.200 14a2.700 2.700 0 0 1-5.400 0zM16.800 14l2.700-6.500 2.700 6.500a2.700 2.700 0 0 1-5.400 0z"/></symbol><symbol id="i-keluar" viewBox="0 0 24 24"><path d="M13.500 4H6.500A2 2 0 0 0 4.500 6v12a2 2 0 0 0 2 2h7"/><path d="M10 12h10M16.300 8.200L20 12l-3.700 3.800"/></symbol>
   <symbol id="i-masuk" viewBox="0 0 24 24"><path d="M10.500 4h7a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-7"/><path d="M4 12h10.500M10.800 8.200l3.700 3.800-3.700 3.800"/></symbol>
   <symbol id="i-muat" viewBox="0 0 24 24"><path d="M19.500 12a7.500 7.500 0 1 1-2.300-5.400L19.500 9"/><path d="M19.500 4.300V9h-4.700"/></symbol>
   <symbol id="i-bulan" viewBox="0 0 24 24"><path class="isi" d="M19.800 14.300A8.200 8.200 0 1 1 9.700 4.200a6.700 6.700 0 0 0 10.100 10.100z"/></symbol>
@@ -135,6 +135,10 @@
       <h2>Perencanaan</h2>
       <a href="#rencana"><svg width="24" height="24" aria-hidden="true"><use href="#i-rencana"/></svg>Kebutuhan 12 bulan<em data-f="kebutuhan.total"></em></a>
       <a href="#jadwal"><svg width="24" height="24" aria-hidden="true"><use href="#i-jadwal"/></svg>Jadwal padam<em data-draw="j-kerja"></em></a>
+      <h2>Pelaksanaan</h2>
+      <a href="#input-jurnal"><svg width="24" height="24" aria-hidden="true"><use href="#i-jam"/></svg>Realisasi ROH</a>
+      <a href="#input-rekap"><svg width="24" height="24" aria-hidden="true"><use href="#i-selesai"/></svg>Rekap pekerjaan</a>
+      <a href="#input-evaluasi"><svg width="24" height="24" aria-hidden="true"><use href="#i-evaluasi"/></svg>Evaluasi pekerjaan</a>
       <h2>Data aset</h2>
       <a href="#trafo"><svg width="24" height="24" aria-hidden="true"><use href="#i-trafo"/></svg>Daftar trafo<em data-f="ringkas.total"></em></a>
       <a href="#aset"><svg width="24" height="24" aria-hidden="true"><use href="#i-aset"/></svg>Usia dan beban</a>
@@ -143,7 +147,7 @@
       <div class="sub" id="sub-input" hidden>
         <a href="#input-realisasi">Realisasi HAR</a><a href="#input-rencana">Perencanaan</a>
         <h3>Lihat saja</h3>
-        <a href="#input-rot">ROT</a><a href="#input-rob">ROB</a><a href="#input-rom">ROM</a><a href="#input-roh">ROH</a><a href="#input-jurnal">Realisasi ROH</a><a href="#input-kopel">Kopel</a><a href="#input-aset">Master aset</a><a href="#input-beban">Beban trafo</a>
+        <a href="#input-rot">ROT</a><a href="#input-rob">ROB</a><a href="#input-rom">ROM</a><a href="#input-roh">ROH</a><a href="#input-kopel">Kopel</a><a href="#input-aset">Master aset</a><a href="#input-beban">Beban trafo</a>
       </div>
       <h2>Bantuan</h2>
       <a href="#panduan"><svg width="24" height="24" aria-hidden="true"><use href="#i-panduan"/></svg>Cara membaca</a>
@@ -177,6 +181,11 @@
           <h1><span data-f="ringkas.belum">—</span> dari <span data-f="ringkas.kritis">—</span> trafo kritis belum punya jadwal padam</h1>
           <p><b data-f="ringkas.ada_padam">—</b> di antaranya berada di gardu induk yang sudah punya padam lain, jadi berpeluang dikerjakan bersamaan.</p>
         <svg width="400" height="146" viewBox="0 0 520 190" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><use class="g-surya" href="#g-surya"/><g class="g-awan"><use href="#g-awan" x="40" y="14" width="96" height="54"/><use href="#g-awan" x="150" y="56" width="64" height="36"/></g><use href="#g-bukit"/><g class="g-kawat"><path d="M-40 112Q60 130 108 118Q210 120 290 44M-40 128Q60 146 104 132Q210 142 286 64M372 44Q450 70 560 58M376 64Q400 104 435.6 112M376 64Q410 100 450 112"/></g><use href="#g-menara" x="100" y="90" width="48" height="100"/><use href="#g-menara" x="285" y="8" width="87" height="182"/><use href="#g-trafo" x="418" y="112" width="80" height="78"/><g class="g-arus"><path d="M-40 112Q60 130 108 118Q210 120 290 44L372 44Q450 70 560 58"/><path d="M-40 128Q60 146 104 132Q210 142 286 64L376 64Q400 104 435.6 112"/></g><g class="g-kabel"><path d="M560 202H-2600"/></g><g class="g-pulsa"><path d="M560 202H-2600"/></g></svg></header>
+
+        <div class="panel" id="hari-ini">
+          <div class="hari-kepala"><h2>Pekerjaan gardu induk hari ini</h2><span class="kecil" id="hari-jam" role="status"></span><button class="tombol" type="button" id="hari-muat">Perbarui</button></div>
+          <div data-draw="hari-ini"><p class="pesan">Memuat pekerjaan hari ini&#8230;</p></div>
+        </div>
 
         <div class="meter">
           <a class="m-kritis" href="#tindakan"><svg width="24" height="24" aria-hidden="true"><use href="#i-tindakan"/></svg><span>Kritis</span><strong data-f="ringkas.kritis">—</strong><small>di <b data-f="ringkas.gi_kritis">—</b> gardu induk, <b data-f="ringkas.terjadwal">—</b> sudah terjadwal</small></a>
@@ -323,11 +332,18 @@
             <div><dt>Beban</dt><dd>Beban incoming tertinggi dibanding arus nominal.</dd></div>
             <div><dt>Kopel</dt><dd>Jalur manuver beban saat trafo dipadamkan. Tampil di rincian trafo yang terjadwal.</dd></div>
           </dl>
+          <h2>Pekerjaan hari ini</h2>
+          <dl>
+            <div><dt>On progres</dt><dd>PMT incoming trafo sudah dilepas menurut jurnal, tetapi jam normalnya belum diisi.</dd></div>
+            <div><dt>Normal</dt><dd>Jam masuk atau normal sudah diisi di jurnal. Pekerjaannya langsung masuk Rekap pekerjaan.</dd></div>
+            <div><dt>Batas selesai</dt><dd>Jam selesai di ROH. Untuk pekerjaan menginap, batasnya jam selesai di hari terakhir.</dd></div>
+          </dl>
           <h2>Asal data</h2>
           <dl>
             <div><dt>Status dan prioritas</dt><dd>Sheet Perencanaan</dd></div>
             <div><dt>Jadwal dan kopel</dt><dd>Sheet InputDraft</dd></div>
             <div><dt>Beban per trafo</dt><dd>Sheet summary load</dd></div>
+            <div><dt>Pekerjaan hari ini, rekap, evaluasi</dt><dd>ROM, monitoring padam, dan jurnal pelepasan PMT, dibaca langsung lewat akun Google di peramban ini</dd></div>
             <div><dt>Realisasi, usia, beban per zona</dt><dd>Sheet Dashboard</dd></div>
           </dl>
           <p class="ket">Data adalah salinan dari spreadsheet pada waktu yang tertulis di menu kiri. Tekan Muat ulang untuk mengambil salinan terbaru yang sudah diunggah pengelola.</p>

@@ -208,6 +208,20 @@ input::placeholder{color:var(--redup);opacity:1}
   @keyframes hidup{from{opacity:0}}
 }
 
+/* pekerjaan hari ini */
+.hari-kepala{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+.hari-kepala .kecil{margin-left:auto}
+#hari-ini h3{font-size:17px;font-weight:650;margin:10px 0 0}
+[data-draw="hari-ini"]{display:grid;gap:10px;min-width:0}
+.hari-jumlah{display:flex;flex-wrap:wrap;gap:2px 28px;font-size:17px}
+.hari-jumlah b{font-size:34px;font-weight:700;font-stretch:78%;line-height:1.1;font-variant-numeric:tabular-nums}
+.tbl-hari td:first-child{min-width:220px}.tbl-hari td,.tbl-hari th{padding-left:10px;padding-right:10px}
+#hari-ini .gulir{max-height:none}
+.sisa-hari{display:block;font-size:14px}
+@media (max-width:760px){.tbl-hari td:first-child{min-width:150px}}
+.kerja-hari{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;color:var(--redup);font-size:14px;max-width:60ch}
+.telat-hari{color:var(--kritis);font-weight:650}
+.k-baik{background:var(--baik)}
 /* angka utama */
 .meter{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .meter a{position:relative;overflow:hidden;color:#fff;text-decoration:none;padding:14px 18px 15px;border-radius:8px;display:grid;align-content:start}
